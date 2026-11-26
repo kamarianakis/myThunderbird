@@ -1,0 +1,335 @@
+/* ==========================================================================
+   Airmail 2 look for Thunderbird 160
+   Dark navy sidebar, flat light message list, large calm reader.
+   Activated from userChrome.css via @import.
+   ========================================================================== */
+
+:root {
+  --am-accent: #2f80ed !important;
+  --am-side: #1b2029;
+  --am-side-hover: #262d39;
+  --am-side-select: #2f3745;
+  --am-side-text: #d3d8e2;
+  --am-side-muted: #8b94a7;
+  --am-list: light-dark(#fbfbfc, #22252b);
+  --am-list-hover: light-dark(#f0f3f8, #2a2e36);
+  --am-list-select: light-dark(#dce9fb, #243a5a);
+  --am-reader: light-dark(#ffffff, #1b1d22);
+  --am-line: light-dark(#e3e5ea, #30343c);
+  --am-text: light-dark(#1f2328, #e9ebef);
+  --am-muted: light-dark(#8a909c, #8f96a3);
+  --am-bar: light-dark(#ececef, #2a2d34);
+
+  --selected-item-color: var(--am-accent) !important;
+  --selected-item-text-color: #ffffff !important;
+  --tree-pane-background: var(--am-list) !important;
+  --unread-color: var(--am-text) !important;
+  font-family: -apple-system, "SF Pro Text", "Helvetica Neue", sans-serif !important;
+}
+
+/* ---- Window chrome: icon rail merges with the dark sidebar ------------- */
+.spaces-toolbar {
+  background-color: var(--am-side) !important;
+  border: none !important;
+  color: var(--am-side-muted) !important;
+}
+.spaces-toolbar-button {
+  border: none !important;
+  border-radius: 8px !important;
+  color: var(--am-side-muted) !important;
+}
+.spaces-toolbar-button img {
+  fill: var(--am-side-muted) !important;
+  stroke: var(--am-side-muted) !important;
+}
+.spaces-toolbar-button:hover {
+  background-color: var(--am-side-hover) !important;
+}
+.spaces-toolbar-button.current {
+  background-color: var(--am-side-select) !important;
+}
+.spaces-toolbar-button.current img {
+  fill: #ffffff !important;
+  stroke: #ffffff !important;
+}
+
+#unifiedToolbar,
+#unifiedToolbarContainer {
+  background-color: var(--am-bar) !important;
+  border-block-end: 1px solid var(--am-line) !important;
+  box-shadow: none !important;
+}
+#unifiedToolbar toolbarbutton,
+#unifiedToolbar .unified-toolbar-button {
+  border-radius: 6px !important;
+}
+#tabmail-tabs .tabmail-tab[selected] {
+  background-color: var(--am-list) !important;
+}
+
+/* ---- Folder pane: dark sidebar ----------------------------------------- */
+#paneLayout {
+  background-color: var(--am-side) !important;
+}
+#folderPane,
+#folderTree,
+#folderPaneHeaderBar {
+  background-color: var(--am-side) !important;
+  color: var(--am-side-text) !important;
+  border: none !important;
+}
+#folderPaneHeaderBar {
+  padding: 10px 12px 6px !important;
+}
+#folderTree {
+  padding: 4px 0 !important;
+  scrollbar-width: thin;
+  scrollbar-color: #3a4352 transparent;
+}
+#folderPaneWriteMessage {
+  background-color: var(--am-side-select) !important;
+  border: none !important;
+  color: #ffffff !important;
+  border-radius: 6px !important;
+}
+#folderPaneMoreButton,
+#folderPaneGetMessages {
+  color: var(--am-side-muted) !important;
+  fill: var(--am-side-muted) !important;
+  stroke: var(--am-side-muted) !important;
+}
+
+/* Account / section headers: small, dim */
+#folderTree li.unselectable > .mode-container {
+  background: transparent !important;
+  border: none !important;
+  padding: 12px 14px 4px !important;
+}
+#folderTree .mode-name {
+  font-size: 0.72rem !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--am-side-muted) !important;
+}
+#folderTree .mode-button {
+  color: var(--am-side-muted) !important;
+}
+
+/* Rows: full width, flat */
+#folderTree li > .container {
+  border-radius: 0 !important;
+  border: none !important;
+  outline: none !important;
+  margin: 0 !important;
+  padding-inline: 14px !important;
+  min-block-size: 30px;
+  color: var(--am-side-text) !important;
+  background: transparent !important;
+}
+#folderTree li > .container > .name {
+  color: var(--am-side-text) !important;
+  font-weight: 400;
+}
+#folderTree .unread > .container > .name {
+  font-weight: 600;
+}
+#folderTree li > .container:hover {
+  background-color: var(--am-side-hover) !important;
+}
+#folderTree li.selected > .container,
+#folderTree:focus-within li.selected > .container {
+  background-color: var(--am-side-select) !important;
+  color: #ffffff !important;
+}
+#folderTree li.selected > .container > .name {
+  color: #ffffff !important;
+}
+
+/* Monochrome icons like Airmail */
+#folderTree li .icon {
+  --icon-color: var(--am-side-muted) !important;
+}
+#folderTree li.selected > .container > .icon {
+  --icon-color: #ffffff !important;
+}
+#folderTree .twisty-icon {
+  fill: var(--am-side-muted) !important;
+  stroke: var(--am-side-muted) !important;
+}
+
+/* Counts: plain right-aligned numbers, no pill */
+#folderTree .folder-count-badge {
+  background: transparent !important;
+  border: none !important;
+  color: var(--am-side-muted) !important;
+  font-weight: 400 !important;
+  font-size: 0.85rem;
+  padding-inline: 0 !important;
+  min-inline-size: 0 !important;
+}
+#folderTree li.selected > .container > .folder-count-badge {
+  color: #ffffff !important;
+}
+
+/* ---- Message list: flat rows with separators --------------------------- */
+#folderPaneSplitter,
+#messagePaneSplitter {
+  background-color: transparent !important;
+  border: none !important;
+}
+#threadPane {
+  background-color: var(--am-list) !important;
+}
+#threadPaneHeaderBar {
+  background-color: var(--am-bar) !important;
+  border: none !important;
+  border-block-end: 1px solid var(--am-line) !important;
+  padding-block: 8px !important;
+}
+#threadPaneFolderName {
+  font-size: 0.95rem !important;
+  font-weight: 400 !important;
+  color: var(--am-text) !important;
+}
+.thread-pane-count-info {
+  color: var(--am-muted) !important;
+}
+#quickFilterBarContainer {
+  background-color: var(--am-bar) !important;
+  border: none !important;
+}
+#threadTree {
+  background-color: var(--am-list) !important;
+  scrollbar-width: thin;
+}
+#threadTree[rows="thread-card"] {
+  padding: 0 !important;
+}
+#threadTree[rows="thread-card"] .card-layout {
+  --tree-card-background: transparent;
+  --tree-card-border: transparent;
+  --tree-card-background-current: var(--am-list-hover);
+  --tree-card-background-selected: var(--am-list-select);
+  --tree-card-background-selected-current: var(--am-list-select);
+  --tree-card-background-selected-unfocused: var(--am-list-select);
+  --tree-card-background-selected-current-unfocused: var(--am-list-select);
+  --tree-card-background-selected-current-unfocused-hover: var(--am-list-select);
+  --tree-card-background-current-unfocused: var(--am-list-hover);
+  --tree-card-border-hover: transparent;
+  --tree-card-border-focus: transparent;
+  --tree-card-border-selected: transparent;
+  --tree-card-border-selected-unfocused: transparent;
+  --read-status-fill: var(--am-accent);
+  --read-status-stroke: var(--am-accent);
+}
+#threadTree[rows="thread-card"] .card-layout td {
+  box-shadow: inset 0 -1px 0 var(--am-line);
+}
+#threadTree[rows="thread-card"] .card-container {
+  border-radius: 0 !important;
+  border: none !important;
+  padding-inline: 6px 14px !important;
+}
+#threadTree[rows="thread-card"] .card-layout:hover .card-container {
+  background-color: var(--am-list-hover) !important;
+}
+#threadTree[rows="thread-card"] .card-layout.selected .card-container {
+  background-color: var(--am-list-select) !important;
+}
+
+/* Sender small, subject strong, date quiet */
+#threadTree[rows="thread-card"] .card-container .sender {
+  font-size: 0.85rem !important;
+  font-weight: 400 !important;
+  color: var(--am-muted) !important;
+}
+#threadTree[rows="thread-card"] .card-container .subject {
+  font-size: 1rem !important;
+  font-weight: 400 !important;
+  color: var(--am-text) !important;
+}
+#threadTree[rows="thread-card"] .card-layout[data-properties~="unread"] .card-container .subject {
+  font-weight: 700 !important;
+}
+#threadTree[rows="thread-card"] .card-layout[data-properties~="unread"] .card-container .sender {
+  font-weight: 600 !important;
+  color: var(--am-text) !important;
+}
+#threadTree[rows="thread-card"] .card-container .date {
+  font-size: 0.8rem !important;
+  color: var(--am-muted) !important;
+  opacity: 1 !important;
+}
+#threadTree[rows="thread-card"] .card-layout[data-properties~="new"] .subject {
+  color: var(--am-text) !important;
+}
+#threadTree[rows="thread-card"] .read-status {
+  fill: var(--am-accent) !important;
+  stroke: var(--am-accent) !important;
+}
+/* Unified inbox: account colour as a slim bar, like Airmail's account tint */
+#threadTree[rows="thread-card"] .account-indicator {
+  inline-size: 3px !important;
+  block-size: 1.1rem !important;
+  border-radius: 2px !important;
+}
+/* Starred: Airmail's orange */
+#threadTree[rows="thread-card"] .button-star {
+  --thread-pane-flag-fill: #f5a623;
+  --thread-pane-flag-stroke: #f5a623;
+}
+
+/* ---- Reader: white page, large calm subject ---------------------------- */
+body:has(#messageHeader) {
+  background-color: var(--am-reader) !important;
+}
+#messageHeader,
+#msgHeaderView {
+  background-color: var(--am-reader) !important;
+  border: none !important;
+}
+.message-header-container {
+  background-color: var(--am-reader) !important;
+  border: 1px solid var(--am-line) !important;
+  border-radius: 8px !important;
+  margin: 6px 14px !important;
+}
+#expandedsubjectBox {
+  font-size: 1.7rem !important;
+  font-weight: 400 !important;
+  color: var(--am-text) !important;
+}
+.message-header-recipient,
+.message-header-datetime {
+  color: var(--am-muted) !important;
+}
+
+/* ---- Cleanup ------------------------------------------------------------ */
+/* Remove the light status bar under the dark sidebar.
+   Delete this rule to bring the status bar back. */
+#status-bar {
+  display: none !important;
+}
+
+/* Wider sidebar so account names are not cut */
+#folderPane {
+  min-width: 270px !important;
+}
+
+/* No separator lines around the sidebar header */
+#folderPane,
+#folderPane > *,
+#folderPaneHeaderBar,
+#folderPaneHeaderBar + #folderTree {
+  border: none !important;
+  box-shadow: none !important;
+  outline: none !important;
+}
+#folderTree {
+  border-block-start: none !important;
+  background-image: none !important;
+}
+#folderTree li[data-mode] {
+  margin-block-end: 6px;
+}

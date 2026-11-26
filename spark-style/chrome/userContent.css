@@ -1,0 +1,29 @@
+/* Crisper, Mac Mail-like text in messages and in the compose editor.
+   (userContent.css styles web content: the message pane and the editor.) */
+html {
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+/* Only affects text that does not choose its own font. */
+body {
+  font-family: -apple-system, "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+
+/* Thread summary (click a thread): newest message first, all expanded */
+#messageList {
+  display: flex !important;
+  flex-direction: column-reverse;
+}
+#messageList > li {
+  margin-block-end: 0 !important;
+  padding-block: 12px !important;
+  border-block-end: 1px solid light-dark(#e4e6ea, #343b5d) !important;
+}
+#messageList .item-header {
+  font-size: 1.05rem !important;
+}
+#messageList .snippet {
+  font-size: 0.98rem;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}

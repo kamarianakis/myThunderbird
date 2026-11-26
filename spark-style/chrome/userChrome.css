@@ -1,0 +1,4 @@
+/* Choose ONE look, then restart Thunderbird.
+   The active look is the @import line that is not wrapped in a comment. */
+/* @import url("airmail2.css"); */
+@import url("spark2.css");

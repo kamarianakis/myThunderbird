@@ -1,0 +1,884 @@
+/* ==========================================================================
+   Spark 2 look for Thunderbird 160 (modelled on Spark Classic, light mode)
+   Light and dark follow the Thunderbird appearance setting.
+   Activated from userChrome.css via @import.
+   ========================================================================== */
+
+/* ---- Palette ------------------------------------------------------------ */
+:root {
+  /* Content area: light / dark */
+  --sp-accent: light-dark(#1f7aff, #5aa2ff) !important;
+  --sp-list: light-dark(#ffffff, #23262c);
+  --sp-list-head: light-dark(#f6f7f9, #23262c);
+  --sp-reader: light-dark(#ffffff, #1a1c20);
+  --sp-hover: light-dark(#f4f6fa, #2c3038);
+  --sp-select: light-dark(#e6effc, #223552);
+  --sp-select-line: light-dark(#c5daf6, #2f4a73);
+  --sp-line: light-dark(#e4e6ea, #30343c);
+  --sp-text: light-dark(#17181c, #eceef2);
+  --sp-sub: light-dark(#30323a, #d4d7de);
+  --sp-muted: light-dark(#7b808b, #9aa1b0);
+
+  /* Frame (sidebar + top bar): Spark's navy, always */
+  --sp-side: #1e2235;
+  --sp-side-hover: #282d47;
+  --sp-side-select: #2e3555;
+  --sp-side-text: #e8eaf2;
+  --sp-side-muted: #8f95b0;
+  --sp-side-icon: #aab0c8;
+  --sp-chip: #262b44;
+  --sp-chip-line: #343b5d;
+  --sp-blue: #2b7ff5;
+
+  /* Top bar to the right of the sidebar: light in light mode */
+  --sp-bar: light-dark(#f6f7f9, #1e2235);
+  --sp-bar-text: light-dark(#2b2d33, #e8eaf2);
+  --sp-bar-icon: light-dark(#5c616d, #aab0c8);
+  --sp-bar-line: light-dark(#e1e4ea, #2a2f4a);
+  --sp-field: light-dark(#ffffff, #2a2f4a);
+  --sp-field-line: light-dark(#d9dce3, transparent);
+  --sp-tab: light-dark(#e1e4ea, #2a2f4a);
+  --sp-tab-selected: light-dark(#ffffff, #353c5f);
+  --sp-tab-text: light-dark(#5c616d, #aab0c8);
+  /* width of icon rail + folder pane, where the navy block ends */
+  --sp-sidebar-w: 346px;
+
+  --selected-item-color: var(--sp-accent) !important;
+  --selected-item-text-color: #ffffff !important;
+  --unread-color: var(--sp-text) !important;
+  --tree-pane-background: var(--sp-list) !important;
+  --layout-background-0: var(--sp-list) !important;
+  --layout-background-1: var(--sp-list-head) !important;
+  --sidebar-background: var(--sp-side) !important;
+  --folderpane-unread-count-background: var(--sp-blue) !important;
+  --folderpane-unread-count-text: #ffffff !important;
+
+  font-family: -apple-system, "SF Pro Text", "Helvetica Neue", sans-serif !important;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+/* ==========================================================================
+   Window frame: spaces rail, top bar, tabs
+   ========================================================================== */
+
+/* Icon rail merges with the sidebar */
+.spaces-toolbar {
+  background-color: var(--sp-side) !important;
+  border: none !important;
+  color: var(--sp-side-muted) !important;
+}
+.spaces-toolbar-button {
+  border-radius: 10px !important;
+  border: none !important;
+  margin-block: 2px !important;
+  color: var(--sp-side-muted) !important;
+}
+.spaces-toolbar-button img {
+  fill: var(--sp-side-icon) !important;
+  stroke: var(--sp-side-icon) !important;
+}
+.spaces-toolbar-button:hover {
+  background-color: var(--sp-side-hover) !important;
+}
+.spaces-toolbar-button.current {
+  background-color: var(--sp-blue) !important;
+}
+.spaces-toolbar-button.current img {
+  fill: #ffffff !important;
+  stroke: #ffffff !important;
+}
+
+/* Top bar: one flat colour (light in light mode, navy in dark mode) */
+#unifiedToolbarContainer,
+#unifiedToolbar {
+  background: var(--sp-bar) !important;
+  color: var(--sp-bar-text) !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+#unifiedToolbar toolbarbutton,
+#unifiedToolbar .unified-toolbar-button {
+  border-radius: 8px !important;
+  color: var(--sp-bar-text) !important;
+  fill: var(--sp-bar-icon) !important;
+  stroke: var(--sp-bar-icon) !important;
+}
+#unifiedToolbar toolbarbutton:hover,
+#unifiedToolbar .unified-toolbar-button:hover {
+  background-color: color-mix(in srgb, var(--sp-bar-icon) 18%, transparent) !important;
+}
+
+/* Search field (the real input lives in a shadow DOM, so use its variables) */
+global-search-bar,
+search-bar {
+  --search-bar-background: var(--sp-field) !important;
+  --search-bar-focus-background: var(--sp-field) !important;
+  --search-bar-color: var(--sp-bar-text) !important;
+  --search-bar-border-color: var(--sp-field-line) !important;
+  --search-field-placeholder: var(--sp-muted) !important;
+  --focus-outline-color: var(--sp-blue) !important;
+  --button-border-radius: 8px !important;
+  color: var(--sp-bar-text) !important;
+}
+
+/* Tab strip: one flat bar colour (a tab must never straddle the navy block).
+   Each tab has its own background so its text stays readable. */
+#tabmail-tabs,
+#tabbar-toolbar,
+#tabs-toolbar,
+#tabmail-arrowscrollbox {
+  background: var(--sp-bar) !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+/* Slimmer tabs; every tab has the same text colour, the blue line marks the active one */
+:root {
+  --tab-min-height: 28px !important;
+}
+#tabs-toolbar {
+  padding-block-start: 2px !important;
+}
+#tabmail-tabs .tabmail-tab {
+  min-inline-size: 110px !important;
+  max-inline-size: 170px !important;
+}
+#tabmail-tabs .tabmail-tab {
+  border-radius: 8px 8px 0 0 !important;
+  color: var(--sp-bar-text) !important;
+}
+#tabmail-tabs .tabmail-tab .tab-background {
+  background-color: var(--sp-tab) !important;
+  border: none !important;
+  box-shadow: none !important;
+  border-radius: 8px 8px 0 0 !important;
+}
+#tabmail-tabs .tabmail-tab[selected] {
+  color: var(--sp-bar-text) !important;
+}
+#tabmail-tabs .tabmail-tab[selected] .tab-background {
+  background-color: var(--sp-tab-selected) !important;
+}
+#tabmail-tabs .tab-label {
+  color: inherit !important;
+}
+#tabmail-tabs .tab-close-button {
+  fill: var(--sp-bar-text) !important;
+  stroke: var(--sp-bar-text) !important;
+}
+
+/* Tabs live in the top strip, on its light part (right of the navy column).
+   Delete this block to put the tab row back under the strip. */
+#titlebar {
+  position: relative !important;
+}
+#tabs-toolbar {
+  position: absolute !important;
+  inset-block-start: 0 !important;
+  inset-inline: var(--sp-sidebar-w) 0 !important;
+  block-size: 30px !important;
+  min-block-size: 0 !important;
+  z-index: 5;
+  background: transparent !important;
+  align-items: flex-end;
+  padding-block: 0 !important;
+  padding-inline: 8px !important;
+}
+#tabmail-tabs,
+#tabmail-arrowscrollbox {
+  background: transparent !important;
+}
+
+/* No light status bar under the dark sidebar.
+   Delete this rule to bring the status bar back. */
+#status-bar {
+  display: none !important;
+}
+
+/* ==========================================================================
+   Sidebar (about:3pane folder pane)
+   ========================================================================== */
+#paneLayout {
+  background-color: var(--sp-side) !important;
+  color: var(--sp-side-text) !important;
+}
+#folderPane,
+#folderTree,
+#folderPaneHeaderBar {
+  background-color: var(--sp-side) !important;
+  color: var(--sp-side-text) !important;
+  border: none !important;
+  box-shadow: none !important;
+  outline: none !important;
+}
+#folderPane {
+  min-width: 280px !important;
+}
+#folderPane > *,
+#folderPaneHeaderBar + #folderTree {
+  border: none !important;
+  box-shadow: none !important;
+}
+/* The 4px bar under the header is a scroll shadow */
+#folderTree::before,
+#folderTree::after {
+  display: none !important;
+}
+#folderPaneHeaderBar {
+  padding: 14px 14px 6px !important;
+}
+#folderPaneWriteMessage {
+  background-color: var(--sp-blue) !important;
+  border-color: var(--sp-blue) !important;
+  color: #fff !important;
+  border-radius: 999px !important;
+}
+#folderPaneMoreButton,
+#folderPaneGetMessages {
+  color: var(--sp-side-muted) !important;
+  fill: var(--sp-side-muted) !important;
+  stroke: var(--sp-side-muted) !important;
+}
+#folderTree {
+  padding: 6px 10px !important;
+  scrollbar-width: thin;
+  scrollbar-color: #3a4163 transparent;
+  background-image: none !important;
+}
+
+/* Section labels: quiet, normal case ("Folders") */
+#folderTree li.unselectable > .mode-container {
+  border: none !important;
+  background: transparent !important;
+  padding: 12px 8px 4px !important;
+}
+#folderTree .mode-name {
+  font-size: 0.9rem !important;
+  font-weight: 500 !important;
+  color: var(--sp-side-muted) !important;
+}
+#folderTree .mode-button {
+  color: var(--sp-side-muted) !important;
+}
+#folderTree li[data-mode] {
+  margin-block-end: 8px;
+}
+
+/* Rows */
+#folderTree li > .container {
+  border-radius: 8px !important;
+  min-block-size: 34px;
+  padding-inline: 10px !important;
+  margin-block: 1px;
+  border: none !important;
+  outline: none !important;
+  background: transparent !important;
+  color: var(--sp-side-text) !important;
+}
+#folderTree li > .container > .name {
+  color: var(--sp-side-text) !important;
+  font-weight: 500;
+}
+#folderTree .unread > .container > .name {
+  color: #ffffff !important;
+  font-weight: 600;
+}
+#folderTree li > .container:hover {
+  background-color: var(--sp-side-hover) !important;
+}
+
+/* Selected row: a lighter navy band (Spark Classic's "INBOX") */
+#folderTree li.selected > .container,
+#folderTree:focus-within li.selected > .container {
+  background-color: var(--sp-side-select) !important;
+  color: #ffffff !important;
+}
+#folderTree li.selected > .container > .name {
+  color: #ffffff !important;
+  font-weight: 600;
+}
+
+/* Folder names a bit bigger.
+   For a global size change use the app menu: View > Font Size. */
+#folderTree li > .container > .name {
+  font-size: 1.08rem !important;
+}
+
+/* Twisty arrows */
+#folderTree .twisty-icon {
+  fill: var(--sp-side-muted) !important;
+  stroke: var(--sp-side-muted) !important;
+}
+
+/* Counts: unread = blue pill with white number, like Spark's "163" */
+#folderTree .folder-count-badge {
+  background: transparent !important;
+  border: none !important;
+  color: var(--sp-side-muted) !important;
+  font-size: 0.9rem;
+  padding-inline: 0 !important;
+  min-inline-size: 0 !important;
+}
+#folderTree .folder-count-badge.unread-count {
+  background-color: var(--sp-blue) !important;
+  color: #ffffff !important;
+  font-weight: 700 !important;
+  border-radius: 999px !important;
+  padding: 1px 8px !important;
+  line-height: 1.5;
+}
+
+/* Accounts under the unified Inbox: plain rows with a colour dot (no chips) */
+#folderTree li[data-mode="smart"] > ul > li > ul > li > .container {
+  background-color: transparent !important;
+  border: none !important;
+  border-radius: 0 !important;
+  min-block-size: 30px;
+  margin: 0;
+  padding-inline: 40px 14px !important;
+}
+#folderTree li[data-mode="smart"] > ul > li > ul > li > .container:hover {
+  background-color: var(--sp-side-hover) !important;
+}
+#folderTree li[data-mode="smart"] > ul > li > ul > li.selected > .container {
+  background-color: var(--sp-side-select) !important;
+  border: none !important;
+}
+#folderTree li[data-mode="smart"] > ul > li > ul > li > .container > .icon {
+  display: none !important;
+}
+#folderTree li[data-mode="smart"] > ul > li > ul > li > .container > .account-indicator {
+  display: inline-flex !important;
+  inline-size: 10px !important;
+  block-size: 10px !important;
+  border-radius: 50% !important;
+  margin: 0 10px 0 0 !important;
+}
+
+/* Folder icon colours (selected rows keep white icons) */
+/* Account rows are left out of the !important rules: Thunderbird sets the
+   account's own colour on their icon, and it should win. The plain rules below
+   only give a default to accounts that have no colour. */
+#folderTree li:not([data-server-type]) > .container > .icon {
+  --icon-color: var(--sp-side-icon) !important;
+}
+#folderTree li:not(.selected):not([data-server-type]) > .container > .icon {
+  --icon-color: #8da2d9 !important;
+}
+#folderTree li[data-server-type] > .container > .icon {
+  --icon-color: #5ac8fa;
+}
+#folderTree li[data-server-type="none"] > .container > .icon {
+  --icon-color: #f5c542;
+}
+#folderTree li[data-folder-type="inbox"]:not(.selected) > .container > .icon {
+  --icon-color: #5b9bff !important;
+}
+#folderTree li[data-folder-type="drafts"]:not(.selected) > .container > .icon {
+  --icon-color: #b58cf7 !important;
+}
+#folderTree li[data-folder-type="templates"]:not(.selected) > .container > .icon {
+  --icon-color: #4cc9f0 !important;
+}
+#folderTree li[data-folder-type="sent"]:not(.selected) > .container > .icon {
+  --icon-color: #3ecf8e !important;
+}
+#folderTree li[data-folder-type="archive"]:not(.selected) > .container > .icon {
+  --icon-color: #f5a623 !important;
+}
+#folderTree li[data-folder-type="junk"]:not(.selected) > .container > .icon {
+  --icon-color: #ff7a59 !important;
+}
+#folderTree li[data-folder-type="trash"]:not(.selected) > .container > .icon {
+  --icon-color: #ff6b81 !important;
+}
+#folderTree li.selected:not([data-server-type]) > .container > .icon {
+  --icon-color: #ffffff !important;
+}
+
+/* ==========================================================================
+   Message list
+   ========================================================================== */
+#folderPaneSplitter,
+#messagePaneSplitter {
+  background-color: transparent !important;
+  border: none !important;
+}
+#threadPane {
+  background-color: var(--sp-list) !important;
+}
+#threadPaneHeaderBar {
+  background-color: var(--sp-list-head) !important;
+  border: none !important;
+  border-block-end: 1px solid var(--sp-line) !important;
+  padding-block: 10px !important;
+}
+#threadPaneFolderName {
+  font-size: 1.15rem !important;
+  font-weight: 600 !important;
+  color: var(--sp-text) !important;
+}
+.thread-pane-count-info {
+  color: var(--sp-muted) !important;
+}
+#quickFilterBarContainer {
+  background-color: var(--sp-list-head) !important;
+  border: none !important;
+}
+#threadTree {
+  background-color: var(--sp-list) !important;
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--sp-muted) 40%, transparent) transparent;
+}
+#threadTree[rows="thread-card"] {
+  padding: 0 !important;
+}
+
+/* Cards: flat rows, hairline separator, pale-blue selection */
+#threadTree[rows="thread-card"] .card-layout {
+  --tree-card-background: transparent;
+  --tree-card-border: transparent;
+  --tree-card-background-current: transparent;
+  --tree-card-background-selected: transparent;
+  --tree-card-background-selected-current: transparent;
+  --tree-card-background-selected-unfocused: transparent;
+  --tree-card-background-selected-current-unfocused: transparent;
+  --tree-card-background-selected-current-unfocused-hover: transparent;
+  --tree-card-background-current-unfocused: transparent;
+  --tree-card-border-hover: transparent;
+  --tree-card-border-focus: transparent;
+  --tree-card-border-selected: transparent;
+  --tree-card-border-selected-unfocused: transparent;
+  --read-status-fill: var(--sp-accent);
+  --read-status-stroke: var(--sp-accent);
+}
+#threadTree[rows="thread-card"] .card-container {
+  border-radius: 0 !important;
+  border: none !important;
+  padding-block: 0 !important;
+  padding-inline: 8px 14px !important;
+  background-color: transparent !important;
+}
+/* Grey line between emails, inset like Spark's */
+#threadTree[rows="thread-card"] .card-container::after {
+  content: "";
+  position: absolute;
+  inset-inline: 30px 12px;
+  inset-block-end: 0;
+  block-size: 1px;
+  background-color: var(--sp-line);
+  pointer-events: none;
+}
+#threadTree[rows="thread-card"] .card-layout:hover .card-container {
+  background-color: var(--sp-hover) !important;
+}
+/* Picked message: light blue band with a thin blue edge */
+#threadTree[rows="thread-card"] .card-layout.selected .card-container,
+#threadTree[rows="thread-card"] .card-layout.selected:hover .card-container {
+  background-color: var(--sp-select) !important;
+  box-shadow: inset 0 1px 0 var(--sp-select-line), inset 0 -1px 0 var(--sp-select-line);
+}
+#threadTree[rows="thread-card"] .card-layout.selected .card-container::after {
+  display: none;
+}
+
+/* Text: black bold sender, regular subject, grey time */
+#threadTree[rows="thread-card"] .card-container .sender {
+  font-size: 1.06rem !important;
+  font-weight: 600 !important;
+  color: var(--sp-text) !important;
+}
+#threadTree[rows="thread-card"] .card-container .subject {
+  font-size: 1rem !important;
+  font-weight: 400 !important;
+  color: var(--sp-sub) !important;
+}
+#threadTree[rows="thread-card"] .card-layout[data-properties~="unread"] .card-container .subject {
+  font-weight: 400 !important;
+  color: var(--sp-text) !important;
+}
+#threadTree[rows="thread-card"] .card-layout[data-properties~="new"] .subject {
+  color: var(--sp-text) !important;
+}
+#threadTree[rows="thread-card"] .card-container .date {
+  font-size: 0.86rem !important;
+  color: var(--sp-muted) !important;
+  opacity: 1 !important;
+  font-weight: 400 !important;
+}
+
+/* Unread dot in the blue accent */
+#threadTree[rows="thread-card"] .read-status {
+  fill: var(--sp-accent) !important;
+  stroke: var(--sp-accent) !important;
+}
+
+/* Account colour as a slim bar before the sender (Spark's yellow tick) */
+#threadTree[rows="thread-card"] .account-indicator {
+  inline-size: 3px !important;
+  block-size: 0.95rem !important;
+  border-radius: 2px !important;
+  margin-inline: 2px 4px !important;
+}
+
+/* Quiet row controls: kebab only on hover, star faint */
+#threadTree[rows="thread-card"] .card-layout:not(:hover) .tree-button-more {
+  visibility: hidden;
+}
+#threadTree[rows="thread-card"] .button-star {
+  opacity: 0.4;
+  --thread-pane-flag-fill: #f5a623;
+  --thread-pane-flag-stroke: #f5a623;
+}
+#threadTree[rows="thread-card"] .card-layout:hover .button-star {
+  opacity: 1;
+}
+
+/* ==========================================================================
+   Reading pane (about:message)
+   ========================================================================== */
+body:has(#messageHeader) {
+  background-color: var(--sp-reader) !important;
+}
+#messageHeader,
+#msgHeaderView,
+.message-header-container {
+  background-color: var(--sp-reader) !important;
+  border: none !important;
+}
+#expandedsubjectBox {
+  font-size: 1.2rem !important;
+  font-weight: 600 !important;
+  line-height: 1.35 !important;
+  color: var(--sp-text) !important;
+  /* Thunderbird makes this box scrollable; emoji make a line taller than the
+     box and a scroll frame appears. Clip instead (up to 3 lines still show). */
+  overflow: hidden !important;
+  padding-block: 3px !important;
+  scrollbar-width: none !important;
+  overflow-wrap: anywhere;
+}
+.message-header-recipient,
+.recipient-multi-line,
+.message-header-datetime {
+  color: var(--sp-muted) !important;
+}
+.message-header-buttons button,
+#header-view-toolbar button {
+  border-radius: 8px !important;
+}
+.message-header-buttons button:hover,
+#header-view-toolbar button:hover {
+  background-color: var(--sp-hover) !important;
+}
+
+/* ==========================================================================
+   Top bar moved out of the way
+   - The top row is just a slim empty strip (it keeps the window buttons clear).
+   - The toolbar buttons (menu, Unread, Light/Dark ...) sit at the bottom left.
+   - The search field is invisible until you press Cmd+K, then it pops up.
+   To get the normal top bar back, delete this whole block.
+   ========================================================================== */
+#unifiedToolbarContainer {
+  block-size: 30px !important;
+  min-block-size: 30px !important;
+  max-block-size: 30px !important;
+  border: none !important;
+  overflow: visible !important;
+}
+#unifiedToolbar {
+  position: fixed !important;
+  inset-inline-start: 55px !important;
+  inset-block-end: 0 !important;
+  box-sizing: border-box !important;
+  inline-size: max-content !important;
+  max-inline-size: 200px !important;
+  block-size: 42px !important;
+  min-block-size: 0 !important;
+  z-index: 50;
+  display: flex !important;
+  align-items: center;
+  gap: 0;
+  padding-inline: 6px 16px !important;
+  background: var(--sp-side) !important;
+  border-start-end-radius: 10px !important;
+  border: none !important;
+}
+#unifiedToolbarContent {
+  display: flex !important;
+  align-items: center;
+  gap: 2px;
+  margin: 0 !important;
+  padding: 0 !important;
+  flex: 1 1 auto;
+  order: 1;
+}
+#button-appmenu {
+  order: 0;
+}
+#unifiedToolbarContent > li.spacer,
+#unifiedToolbarContent > li .preview,
+#spacesPinnedButton {
+  display: none !important;
+}
+#unifiedToolbar toolbarbutton,
+#unifiedToolbar .unified-toolbar-button,
+#unifiedToolbar button {
+  color: var(--sp-side-text) !important;
+  fill: var(--sp-side-icon) !important;
+  stroke: var(--sp-side-icon) !important;
+}
+#unifiedToolbar toolbarbutton:hover,
+#unifiedToolbar .unified-toolbar-button:hover,
+#unifiedToolbar button:hover {
+  background-color: var(--sp-side-hover) !important;
+}
+/* The menu (hamburger) button sits in the top strip next to the window buttons,
+   so it is reachable on every tab (Add-ons, Settings ...), not only in mail. */
+#button-appmenu {
+  position: fixed !important;
+  inset-block-start: 1px !important;
+  inset-inline-start: 78px !important;
+  block-size: 28px !important;
+  inline-size: 32px !important;
+  min-inline-size: 0 !important;
+  z-index: 60;
+}
+/* Nothing left in the bottom strip (non-mail tabs): no empty navy block */
+#unifiedToolbar:not(:has(#unifiedToolbarContent > li:not([hidden]):not(.spacer):not(.search-bar))) {
+  background: transparent !important;
+  inline-size: 0 !important;
+  padding: 0 !important;
+  pointer-events: none;
+}
+#button-appmenu {
+  pointer-events: auto;
+}
+/* Keep the last folders reachable above the bottom strip */
+#folderTree {
+  padding-block-end: 48px !important;
+}
+/* Search: hidden, but still focusable so Cmd+K works; it floats in when focused */
+#unifiedToolbarContent > li.search-bar {
+  position: fixed !important;
+  inset-block-start: 40px;
+  inset-inline-start: 50%;
+  translate: -50% 0;
+  inline-size: min(560px, 60vw);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 1000;
+}
+#unifiedToolbarContent > li.search-bar:focus-within {
+  opacity: 1;
+  pointer-events: auto;
+  filter: drop-shadow(0 8px 24px rgba(0, 0, 0, 0.35));
+}
+
+/* Bottom-left strip: icon-only buttons (hover shows the name), never wider than the sidebar */
+#unifiedToolbar {
+  overflow: hidden !important;
+}
+#unifiedToolbarContent li.extension-action .button-label {
+  display: none !important;
+}
+#unifiedToolbarContent li.extension-action button {
+  min-inline-size: 0 !important;
+  padding-inline: 8px !important;
+}
+
+/* Extension icons: paint every icon white-ish, no drop-down arrow next to it */
+#unifiedToolbarContent li.extension-action .button-icon {
+  filter: brightness(0) invert(1) opacity(0.78);
+}
+#unifiedToolbarContent li.extension-action button {
+  background-image: none !important;
+  padding-inline: 6px !important;
+}
+#unifiedToolbar button:hover .button-icon {
+  filter: brightness(0) invert(1);
+}
+
+/* Top strip: navy above the left column (icon rail + sidebar), light/dark over the rest.
+   --sp-sidebar-w is kept up to date by the Spark 2 Extras add-on (fallback 346px). */
+#unifiedToolbarContainer {
+  background: linear-gradient(to right,
+      var(--sp-side) 0,
+      var(--sp-side) var(--sp-sidebar-w),
+      var(--sp-bar) var(--sp-sidebar-w),
+      var(--sp-bar) 100%) fixed 0 0 / 100vw 100vh no-repeat !important;
+}
+
+/* No hairline under the top strip: colour everything behind it like the strip */
+#navigation-toolbox,
+#titlebar,
+#toolbar-menubar {
+  background: linear-gradient(to right,
+      var(--sp-side) 0,
+      var(--sp-side) var(--sp-sidebar-w),
+      var(--sp-bar) var(--sp-sidebar-w),
+      var(--sp-bar) 100%) fixed 0 0 / 100vw 100vh no-repeat !important;
+  border: none !important;
+  box-shadow: none !important;
+  margin: 0 !important;
+}
+unified-toolbar {
+  border: none !important;
+  box-shadow: none !important;
+  background: transparent !important;
+}
+
+/* ==========================================================================
+   Thread summary (click a thread): newest message first, all expanded
+   ========================================================================== */
+#messageList {
+  display: flex !important;
+  flex-direction: column-reverse;
+}
+#messageList > li {
+  margin-block-end: 0 !important;
+  padding-block: 12px !important;
+  border-block-end: 1px solid var(--sp-line) !important;
+}
+#messageList .item-header {
+  font-size: 1.05rem !important;
+}
+#messageList .snippet {
+  color: var(--sp-sub) !important;
+  font-size: 0.98rem;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
+/* Let hover bubbles of the bottom-left buttons show fully */
+#unifiedToolbar,
+#unifiedToolbarContent,
+#unifiedToolbarContent > li,
+#unifiedToolbarContent > li .live-content {
+  overflow: visible !important;
+}
+#unifiedToolbar {
+  padding-inline-end: 20px !important;
+}
+
+/* ==========================================================================
+   Conversation view (click a thread): newest message first, cards with the
+   real message below the header. Built by the Spark 2 Extras add-on.
+   ========================================================================== */
+body.sp-conv #content {
+  display: none !important;
+}
+#messagePane {
+  position: relative;
+}
+#spConv {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: 0;
+  overflow-y: auto;
+  z-index: 5;
+  background: var(--sp-conv-bg, light-dark(#f1f2f5, #181b2b));
+  padding: 10px 14px 24px;
+  box-sizing: border-box;
+}
+#spConv[hidden] {
+  display: none !important;
+}
+.sp-card {
+  background: var(--sp-reader);
+  border-radius: 10px;
+  margin: 0 0 14px;
+  padding: 14px 18px 12px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+}
+.sp-card-head {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  padding-block-end: 10px;
+  border-block-end: 1px solid var(--sp-line);
+  margin-block-end: 10px;
+}
+.sp-avatar {
+  flex: 0 0 auto;
+  inline-size: 36px;
+  block-size: 36px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #fff;
+  background: linear-gradient(160deg, #8fa3d6, #6f84c0);
+}
+.sp-meta {
+  flex: 1 1 auto;
+  min-inline-size: 0;
+  line-height: 1.35;
+}
+.sp-name {
+  font-weight: 600;
+  font-size: 1.05rem;
+  color: var(--sp-text);
+}
+.sp-sub {
+  color: var(--sp-sub);
+}
+.sp-to {
+  color: var(--sp-muted);
+  font-size: 0.92rem;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+.sp-to.sp-open {
+  display: block;
+  -webkit-line-clamp: unset;
+  overflow: visible;
+}
+.sp-toall {
+  display: inline-block;
+  padding: 0;
+  border: none !important;
+  background: transparent !important;
+  color: var(--sp-blue) !important;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.sp-toall:hover {
+  text-decoration: underline;
+}
+.sp-date {
+  flex: 0 0 auto;
+  color: var(--sp-muted);
+  font-size: 0.85rem;
+  white-space: nowrap;
+}
+.sp-body {
+  display: block;
+  inline-size: 100%;
+  border: 0;
+  background: transparent;
+  transition: opacity 0.15s ease;
+}
+.sp-card.sp-loading .sp-body {
+  opacity: 0;
+}
+
+.sp-more {
+  display: inline-block;
+  margin: 8px 0 0;
+  padding: 2px 0;
+  border: none !important;
+  background: transparent !important;
+  color: var(--sp-blue) !important;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.sp-more:hover {
+  text-decoration: underline;
+}

@@ -1,0 +1,49 @@
+[
+  {
+    "namespace": "themeSwitch",
+    "functions": [
+      {
+        "name": "toggle",
+        "type": "function",
+        "async": true,
+        "description": "Flips Thunderbird's own light/dark setting and returns the new mode.",
+        "parameters": []
+      },
+      {
+        "name": "openInboxOnAccountClick",
+        "type": "function",
+        "async": true,
+        "description": "When an account row is selected in the folder pane, show its Inbox instead of the Account Central page.",
+        "parameters": []
+      },
+      {
+        "name": "trackSidebarWidth",
+        "type": "function",
+        "async": true,
+        "description": "Keeps the CSS variable --sp-sidebar-w equal to the real width of the left column (icon rail + folder pane).",
+        "parameters": []
+      },
+      {
+        "name": "expandThreadSummary",
+        "type": "function",
+        "async": true,
+        "description": "Makes the multi-message (thread) summary show much more of each message.",
+        "parameters": []
+      },
+      {
+        "name": "tagPopup",
+        "type": "function",
+        "async": true,
+        "description": "Press T on a selected message or thread to add or remove tags in a small popup with autocomplete.",
+        "parameters": []
+      },
+      {
+        "name": "showFullMessagesInThreads",
+        "type": "function",
+        "async": true,
+        "description": "In the thread summary, show every message's real content (HTML, images, links) instead of a text preview.",
+        "parameters": []
+      }
+    ]
+  }
+]

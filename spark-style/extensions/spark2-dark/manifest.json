@@ -1,0 +1,46 @@
+{
+  "manifest_version": 2,
+  "name": "Spark 2 Dark",
+  "version": "1.0",
+  "description": "Spark 2 look, always dark, whatever the Mac is set to.",
+  "author": "Local",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "spark2-dark@local",
+      "strict_min_version": "115.0"
+    }
+  },
+  "theme": {
+    "colors": {
+      "frame": "#1e2235",
+      "frame_inactive": "#1e2235",
+      "toolbar": "#1e2235",
+      "toolbar_text": "#e8eaf2",
+      "toolbar_field": "#2a2f4a",
+      "toolbar_field_text": "#e8eaf2",
+      "toolbar_field_border": "#343b5d",
+      "toolbar_field_focus": "#2a2f4a",
+      "toolbar_field_border_focus": "#2b7ff5",
+      "tab_background_text": "#8f95b0",
+      "tab_selected": "#2e3555",
+      "tab_text": "#e8eaf2",
+      "tab_line": "#2b7ff5",
+      "sidebar": "#1e2235",
+      "sidebar_text": "#e8eaf2",
+      "sidebar_border": "#1e2235",
+      "sidebar_highlight": "#2e3555",
+      "sidebar_highlight_text": "#ffffff",
+      "popup": "#262b44",
+      "popup_text": "#e8eaf2",
+      "popup_border": "#343b5d",
+      "popup_highlight": "#2b7ff5",
+      "popup_highlight_text": "#ffffff",
+      "button_background_hover": "rgba(255,255,255,0.08)",
+      "button_background_active": "rgba(255,255,255,0.14)"
+    },
+    "properties": {
+      "color_scheme": "dark",
+      "content_color_scheme": "dark"
+    }
+  }
+}
