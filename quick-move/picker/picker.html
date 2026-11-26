@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Move to folder</title>
+  <link rel="stylesheet" href="picker.css">
+</head>
+<body>
+  <header>
+    <div id="summary"></div>
+    <input id="query" type="text" autocomplete="off" spellcheck="false"
+           placeholder="Type a folder name (any account)…" autofocus>
+  </header>
+  <ul id="results" role="listbox"></ul>
+  <div id="status"></div>
+  <div id="hint"></div>
+  <footer>
+    <span><kbd>↑</kbd><kbd>↓</kbd> choose</span>
+    <span><kbd>Enter</kbd> <span id="enterHint">move</span></span>
+    <span><kbd>Esc</kbd> cancel</span>
+  </footer>
+  <script src="match.js"></script>
+  <script src="picker.js"></script>
+</body>
+</html>

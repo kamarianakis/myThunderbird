@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Quick Move tools</title>
+  <style>
+    :root { color-scheme: light dark; }
+    body { font: 14px/1.45 system-ui, -apple-system, sans-serif; max-width: 640px; margin: 24px auto; padding: 0 16px; }
+    h1 { font-size: 20px; } h2 { font-size: 16px; margin-top: 28px; }
+    label { display: block; margin: 10px 0 4px; }
+    select, input { font: inherit; padding: 6px 8px; width: 100%; box-sizing: border-box; }
+    button { font: inherit; padding: 7px 14px; margin-top: 12px; }
+    #result { white-space: pre-wrap; margin-top: 14px; padding: 10px; border-radius: 6px; background: rgba(128,128,128,.15); }
+    #result:empty { display: none; }
+    .hint { color: GrayText; font-size: 12.5px; }
+  </style>
+</head>
+<body>
+  <h1>Quick Move tools</h1>
+
+  <h2>Unsubscribe from a stray folder</h2>
+  <p class="hint">
+    Use this for a leftover folder that only exists as a subscription on the
+    server, for example a stray <b>Trash</b> on an Office 365 account whose real
+    trash is <b>Deleted Items</b>. It only changes the subscription. The folder
+    itself, and any mail in it, is not deleted. Afterwards restart Thunderbird.
+  </p>
+  <label for="account">Account</label>
+  <select id="account"></select>
+  <label for="folder">Folder name on the server</label>
+  <input id="folder" value="Trash" spellcheck="false">
+  <button id="go">Unsubscribe</button>
+  <div id="result"></div>
+  <script src="options.js"></script>
+</body>
+</html>

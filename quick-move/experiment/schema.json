@@ -1,0 +1,113 @@
+[
+  {
+    "namespace": "quickMove",
+    "events": [
+      {
+        "name": "onKey",
+        "type": "function",
+        "description": "Fired when the bare M, C, G or Z key is pressed in a mail window (not while typing in a text field). threadMode is false when Shift was held.",
+        "parameters": [
+          {
+            "name": "windowId",
+            "type": "integer"
+          },
+          {
+            "name": "threadMode",
+            "type": "boolean"
+          },
+          {
+            "name": "action",
+            "type": "string"
+          }
+        ]
+      },
+      {
+        "name": "onPick",
+        "type": "function",
+        "description": "The user chose a folder in the in-window picker.",
+        "parameters": [
+          {
+            "name": "folderId",
+            "type": "string"
+          },
+          {
+            "name": "label",
+            "type": "string"
+          },
+          {
+            "name": "accountId",
+            "type": "string"
+          },
+          {
+            "name": "createPath",
+            "type": "string",
+            "optional": true
+          },
+          {
+            "name": "accountType",
+            "type": "string",
+            "optional": true
+          }
+        ]
+      },
+      {
+        "name": "onCancel",
+        "type": "function",
+        "description": "The user dismissed the in-window picker.",
+        "parameters": []
+      }
+    ],
+    "functions": [
+      {
+        "name": "getThreadMessageIds",
+        "type": "function",
+        "async": true,
+        "description": "Expands the given message ids to every message of the threads they belong to (within the same folder).",
+        "parameters": [
+          {
+            "name": "messageIds",
+            "type": "array",
+            "items": {
+              "type": "integer"
+            }
+          }
+        ]
+      },
+      {
+        "name": "unsubscribeFolder",
+        "type": "function",
+        "async": true,
+        "description": "Unsubscribes an account from a folder on the server (the folder itself is not deleted).",
+        "parameters": [
+          {
+            "name": "accountId",
+            "type": "string"
+          },
+          {
+            "name": "path",
+            "type": "string"
+          }
+        ]
+      },
+      {
+        "name": "showPicker",
+        "type": "function",
+        "async": true,
+        "description": "Shows the folder picker as an overlay inside the given mail window.",
+        "parameters": [
+          {
+            "name": "windowId",
+            "type": "integer"
+          },
+          {
+            "name": "config",
+            "type": "object",
+            "additionalProperties": {
+              "type": "any"
+            }
+          }
+        ]
+      }
+    ]
+  }
+]

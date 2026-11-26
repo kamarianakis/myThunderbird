@@ -1,0 +1,18 @@
+:root { color-scheme: light dark; --line: rgba(128,128,128,.3); --muted: GrayText; }
+* { box-sizing: border-box; }
+body { margin: 0; width: 440px; max-height: 520px; overflow-y: auto; font: 13px/1.4 system-ui, -apple-system, sans-serif; }
+header { display: flex; justify-content: space-between; align-items: center; padding: 10px 12px; border-bottom: 1px solid var(--line); position: sticky; top: 0; background: Canvas; }
+button { font: inherit; padding: 3px 10px; }
+.entry { padding: 9px 12px; border-bottom: 1px solid var(--line); }
+.top { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
+.what { font-weight: 600; }
+.when { color: var(--muted); font-size: 12px; white-space: nowrap; }
+.dest { color: var(--muted); font-size: 12px; margin: 2px 0 4px; overflow-wrap: anywhere; }
+.subject { font-size: 12.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.badge { font-size: 11px; padding: 0 6px; border-radius: 8px; margin-left: 6px; }
+.done { background: rgba(60,160,80,.25); } .partial, .running { background: rgba(220,160,0,.28); } .failed { background: rgba(210,60,60,.28); } .undone { background: rgba(128,128,128,.28); }
+.problems { margin-top: 5px; font-size: 12px; color: #d33; white-space: pre-wrap; overflow-wrap: anywhere; }
+.actions { margin-top: 6px; }
+.empty { padding: 24px; text-align: center; color: var(--muted); }
+#note { padding: 8px 12px; font-size: 12px; white-space: pre-wrap; }
+#note:empty { display: none; }

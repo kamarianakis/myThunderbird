@@ -1,0 +1,76 @@
+{
+  "manifest_version": 2,
+  "name": "Quick Move",
+  "version": "1.6.0",
+  "description": "Postbox-style quick move: press M, type part of a folder name from ANY account, press Enter to move the whole thread there.",
+  "author": "kamarianakis",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "quick-move@postbox-style.local",
+      "strict_min_version": "140.0"
+    }
+  },
+  "background": {
+    "scripts": [
+      "background.js"
+    ]
+  },
+  "permissions": [
+    "accountsRead",
+    "messagesRead",
+    "messagesMove",
+    "messagesImport",
+    "messagesDelete",
+    "messagesUpdate",
+    "storage",
+    "notifications",
+    "accountsFolders"
+  ],
+  "options_ui": {
+    "page": "options/options.html",
+    "open_in_tab": true
+  },
+  "commands": {
+    "quick-copy": {
+      "description": "Open the Quick Move picker in copy mode"
+    },
+    "quick-goto": {
+      "description": "Open the Quick Move picker to go to a folder"
+    },
+    "quick-move": {
+      "suggested_key": {
+        "default": "Alt+M"
+      },
+      "description": "Open the Quick Move folder picker (fallback for the bare M key)"
+    },
+    "quick-undo": {
+      "description": "Undo the last Quick Move or Quick Copy"
+    }
+  },
+  "experiment_apis": {
+    "quickMove": {
+      "schema": "experiment/schema.json",
+      "parent": {
+        "scopes": [
+          "addon_parent"
+        ],
+        "paths": [
+          [
+            "quickMove"
+          ]
+        ],
+        "script": "experiment/implementation.js"
+      }
+    }
+  },
+  "browser_action": {
+    "default_title": "Quick Move history",
+    "default_icon": "images/icon.svg",
+    "default_popup": "history/history.html"
+  },
+  "message_display_action": {
+    "default_title": "Quick Move history",
+    "default_icon": "images/icon.svg",
+    "default_popup": "history/history.html"
+  }
+}
