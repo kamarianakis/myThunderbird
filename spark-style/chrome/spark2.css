@@ -212,7 +212,7 @@ search-bar {
   outline: none !important;
 }
 #folderPane {
-  min-width: 280px !important;
+  min-width: 150px !important;
 }
 #folderPane > *,
 #folderPaneHeaderBar + #folderTree {
@@ -268,7 +268,7 @@ search-bar {
 #folderTree li > .container {
   border-radius: 8px !important;
   min-block-size: 34px;
-  padding-inline: 10px !important;
+  padding-inline: calc(10px + var(--indent, 0px)) 10px !important;
   margin-block: 1px;
   border: none !important;
   outline: none !important;
@@ -285,6 +285,26 @@ search-bar {
 }
 #folderTree li > .container:hover {
   background-color: var(--sp-side-hover) !important;
+}
+
+/* Sub-folders: indented, with a thin vertical guide line from the parent's icon
+   down to its last child, so you can see where a folder's children end.
+   Delete this block to remove the lines (the indent stays). */
+#folderTree li[is="folder-tree-row"] > ul {
+  position: relative;
+}
+#folderTree li[is="folder-tree-row"] > ul::before {
+  content: "";
+  position: absolute;
+  inset-block: 2px 4px;
+  inset-inline-start: calc(var(--indent, 16px) + 2px);
+  inline-size: 1px;
+  background: color-mix(in srgb, var(--sp-side-muted) 45%, transparent);
+  pointer-events: none;
+}
+/* The unified Inbox keeps its dotted account rows without a line */
+#folderTree li[data-mode="smart"] > ul > li[data-folder-type] > ul::before {
+  display: none;
 }
 
 /* Selected row: a lighter navy band (Spark Classic's "INBOX") */
@@ -329,7 +349,7 @@ search-bar {
 }
 
 /* Accounts under the unified Inbox: plain rows with a colour dot (no chips) */
-#folderTree li[data-mode="smart"] > ul > li > ul > li > .container {
+#folderTree li[data-mode="smart"] > ul > li[data-folder-type] > ul > li > .container {
   background-color: transparent !important;
   border: none !important;
   border-radius: 0 !important;
@@ -337,17 +357,17 @@ search-bar {
   margin: 0;
   padding-inline: 40px 14px !important;
 }
-#folderTree li[data-mode="smart"] > ul > li > ul > li > .container:hover {
+#folderTree li[data-mode="smart"] > ul > li[data-folder-type] > ul > li > .container:hover {
   background-color: var(--sp-side-hover) !important;
 }
-#folderTree li[data-mode="smart"] > ul > li > ul > li.selected > .container {
+#folderTree li[data-mode="smart"] > ul > li[data-folder-type] > ul > li.selected > .container {
   background-color: var(--sp-side-select) !important;
   border: none !important;
 }
-#folderTree li[data-mode="smart"] > ul > li > ul > li > .container > .icon {
+#folderTree li[data-mode="smart"] > ul > li[data-folder-type] > ul > li > .container > .icon {
   display: none !important;
 }
-#folderTree li[data-mode="smart"] > ul > li > ul > li > .container > .account-indicator {
+#folderTree li[data-mode="smart"] > ul > li[data-folder-type] > ul > li > .container > .account-indicator {
   display: inline-flex !important;
   inline-size: 10px !important;
   block-size: 10px !important;
