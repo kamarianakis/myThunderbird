@@ -27,3 +27,7 @@ user_pref("font.size.variable.el", 17);
 // New messages are written in Helvetica (the font Mac Mail and Spark use).
 user_pref("msgcompose.font_face", "Helvetica, Arial, sans-serif");
 user_pref("msgcompose.font_size", "3");
+
+// Normal message header (sender, subject, To). The raw headers (Received, X-Mozilla-Status ...)
+// are behind the "Details" link that Spark 2 Extras adds; forwards stay clean.
+user_pref("mail.show_headers", 1);

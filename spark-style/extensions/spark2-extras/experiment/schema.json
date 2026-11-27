@@ -43,6 +43,13 @@
         "async": true,
         "description": "In the thread summary, show every message's real content (HTML, images, links) instead of a text preview.",
         "parameters": []
+      },
+      {
+        "name": "detailsToggle",
+        "type": "function",
+        "async": true,
+        "description": "Adds a Details / Hide details link to the message header that switches between the normal header and all raw headers.",
+        "parameters": []
       }
     ]
   }

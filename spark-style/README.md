@@ -22,6 +22,8 @@ Makes Thunderbird 160 (macOS) look and behave like Spark Classic / Mac Mail, wit
 - Nested tags: type `Parent/Child`. New tags get a colour automatically.
 - Not done yet: chips in the message header and cards, and a nested tree in the left Tags section.
 
+**Message header** (Spark 2 Extras). The header shows the normal short view. A small **Details** link at the right of the subject switches to all raw headers (Received, X-Mozilla-Status, ...) and back. Forwards stay clean as long as Details is off.
+
 **Other**
 - Light/dark toolbar button (<kbd>Alt</kbd>+<kbd>L</kbd>).
 - Clicking an account opens its Inbox.
@@ -34,8 +36,8 @@ Makes Thunderbird 160 (macOS) look and behave like Spark Classic / Mac Mail, wit
 | `chrome/spark2.css` | The look. `userChrome.css` loads it with one `@import`. |
 | `chrome/airmail2.css` | An alternative Airmail-like look. Swap the commented `@import` in `userChrome.css` to use it. |
 | `chrome/userContent.css` | Text smoothing and fonts inside messages and the compose editor. |
-| `user.js` | Preferences: enable the stylesheets, vertical layout, cards, fonts, hide the tab bar for one tab. |
-| `extensions/spark2-extras/` | Experiment add-on: conversation view, tag popup, light/dark button, Inbox on account click, sidebar width tracking. |
+| `user.js` | Preferences: enable the stylesheets, vertical layout, cards, fonts, normal message headers, hide the tab bar for one tab. |
+| `extensions/spark2-extras/` | Experiment add-on: conversation view, tag popup, Details link, light/dark button, Inbox on account click, sidebar width tracking. |
 | `extensions/spark2-theme/`, `spark2-light/`, `spark2-dark/` | Colour themes: follows the system, always light, always dark. |
 | `extensions/unread-only/` | The Unread Only button. |
 | `build.sh` | Builds each extension into `dist/<id>.xpi`. |
