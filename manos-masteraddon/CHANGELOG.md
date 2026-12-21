@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.0.6
+
+* Tags: the popup opens on <kbd>T</kbd> (or the key set in the settings) on its own, no longer on
+  <kbd>Shift</kbd>+<kbd>T</kbd>. Caps Lock still works.
+
 ## 2.0.5
 
 * Quick Move: the key-hook diagnostics are kept in memory and shown under *Settings → Manos → Quick Move → Diagnostics* (the

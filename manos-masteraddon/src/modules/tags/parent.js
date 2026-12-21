@@ -312,6 +312,7 @@ ManosModules.tags = {
                 event.ctrlKey ||
                 event.metaKey ||
                 event.altKey ||
+                event.shiftKey ||
                 (event.key.toLowerCase() != String(opts.key || "t").toLowerCase())
               ) {
                 return;

@@ -1,7 +1,7 @@
 {
   "manifest_version": 2,
   "name": "Manos Master Add-on",
-  "version": "2.0.5",
+  "version": "2.0.6",
   "description": "One add-on made of switchable modules: light/dark toggle, tag popup (T), Quick Move (M), Inbox on account click, full thread view, header details. Settings: Settings > Manos.",
   "author": "Manos",
   "icons": {
