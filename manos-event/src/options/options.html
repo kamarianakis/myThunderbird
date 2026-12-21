@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Manos Event</title>
+  <style>
+    body { font: 14px/1.5 system-ui, -apple-system, sans-serif; margin: 16px 20px; max-inline-size: 600px; }
+    .row { display: grid; grid-template-columns: 11em 1fr; gap: 6px 12px; align-items: center; margin-block: 10px; }
+    label { font-weight: 600; }
+    #key { inline-size: 2.5em; text-align: center; font: inherit; text-transform: uppercase; }
+    select { font: inherit; max-inline-size: 100%; }
+    .help { grid-column: 2; color: #555; font-size: 13px; margin: 0; }
+    #status { min-block-size: 1.5em; color: #2a7a2a; }
+    #status.bad { color: #b00020; }
+  </style>
+</head>
+<body>
+  <div class="row">
+    <label for="key">Key</label>
+    <span><input id="key" maxlength="1" autocomplete="off" spellcheck="false"></span>
+    <p class="help">On its own: a new event from the email on screen. With Shift: a new task.</p>
+  </div>
+  <div class="row">
+    <label for="calendarId">Calendar</label>
+    <select id="calendarId"><option value="">The one selected in the calendar list</option></select>
+    <p class="help">You can still change it in the event window.</p>
+  </div>
+  <div class="row">
+    <label for="dateOrder">Dates like 05/01</label>
+    <select id="dateOrder">
+      <option value="dmy">Day first: 5 January (Greece, Europe)</option>
+      <option value="mdy">Month first: May 1 (USA)</option>
+    </select>
+    <p class="help">Only for dates that could be read both ways; 24/12 and 12/24 are always 24 December.</p>
+  </div>
+  <div class="row">
+    <label for="description">Description</label>
+    <select id="description">
+      <option value="link">The subject, and the link to the email on the next line</option>
+      <option value="full">Link, sender, date and the email's text</option>
+    </select>
+    <p class="help">Fantastical 2 shows no notes at all when they are long; keep the short one if you use it.</p>
+  </div>
+  <div class="row">
+    <label for="location">Location</label>
+    <select id="location">
+      <option value="link">Subject — link to the email</option>
+      <option value="none">Empty</option>
+    </select>
+    <p class="help">Shown right in the event by Fantastical and Google Calendar.</p>
+  </div>
+  <div id="status" role="status"></div>
+  <script src="options.js"></script>
+</body>
+</html>

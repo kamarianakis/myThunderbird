@@ -1,0 +1,118 @@
+{
+  "manifest_version": 2,
+  "name": "Manos Master Add-on",
+  "version": "2.0.5",
+  "description": "One add-on made of switchable modules: light/dark toggle, tag popup (T), Quick Move (M), Inbox on account click, full thread view, header details. Settings: Settings > Manos.",
+  "author": "Manos",
+  "icons": {
+    "48": "icons/icon.svg"
+  },
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "manos@local",
+      "strict_min_version": "140.0"
+    }
+  },
+  "permissions": [
+    "storage",
+    "management",
+    "notifications",
+    "accountsRead",
+    "messagesRead",
+    "messagesMove",
+    "messagesImport",
+    "messagesDelete",
+    "messagesUpdate",
+    "accountsFolders"
+  ],
+  "background": {
+    "scripts": [
+      "core/settings.js",
+      "core/registry.js",
+      "modules/quickMove/picker/folders.js",
+      "modules/quickMove/background.js",
+      "background.js"
+    ]
+  },
+  "browser_action": {
+    "default_title": "Switch light / dark",
+    "default_label": "Light/Dark",
+    "default_icon": "icons/icon.svg",
+    "default_area": "maintoolbar"
+  },
+  "commands": {
+    "_execute_browser_action": {
+      "suggested_key": {
+        "default": "Alt+L"
+      },
+      "description": "Switch Thunderbird between light and dark"
+    },
+    "quick-copy": {
+      "description": "Open the Quick Move picker in copy mode"
+    },
+    "quick-goto": {
+      "description": "Open the Quick Move picker to go to a folder"
+    },
+    "quick-move": {
+      "suggested_key": {
+        "default": "Alt+M"
+      },
+      "description": "Open the Quick Move folder picker (fallback for the bare M key)"
+    },
+    "quick-undo": {
+      "description": "Undo the last Quick Move or Quick Copy"
+    }
+  },
+  "options_ui": {
+    "page": "options/options.html"
+  },
+  "experiment_apis": {
+    "manos": {
+      "schema": "experiment/manos/schema.json",
+      "parent": {
+        "scopes": [
+          "addon_parent"
+        ],
+        "paths": [
+          [
+            "manos"
+          ]
+        ],
+        "script": "experiment/manos/implementation.js"
+      }
+    },
+    "manosSettings": {
+      "schema": "experiment/manosSettings/schema.json",
+      "parent": {
+        "scopes": [
+          "addon_parent"
+        ],
+        "paths": [
+          [
+            "manosSettings"
+          ]
+        ],
+        "script": "experiment/manosSettings/implementation.js"
+      }
+    },
+    "quickMove": {
+      "schema": "modules/quickMove/experiment/schema.json",
+      "parent": {
+        "scopes": [
+          "addon_parent"
+        ],
+        "paths": [
+          [
+            "quickMove"
+          ]
+        ],
+        "script": "modules/quickMove/experiment/implementation.js"
+      }
+    }
+  },
+  "message_display_action": {
+    "default_title": "Quick Move history",
+    "default_icon": "modules/quickMove/images/icon.svg",
+    "default_popup": "modules/quickMove/history/history.html"
+  }
+}

@@ -1,0 +1,125 @@
+[
+  {
+    "namespace": "manosEvent",
+    "events": [
+      {
+        "name": "onKey",
+        "type": "function",
+        "description": "The trigger letter was pressed on its own (or with Shift) in a mail window or message window, not while typing in a text field. task is true when Shift was held.",
+        "parameters": [
+          {
+            "name": "windowId",
+            "type": "integer"
+          },
+          {
+            "name": "task",
+            "type": "boolean"
+          }
+        ]
+      }
+    ],
+    "functions": [
+      {
+        "name": "setKey",
+        "type": "function",
+        "async": true,
+        "description": "Sets the trigger letter (a to z).",
+        "parameters": [
+          {
+            "name": "key",
+            "type": "string"
+          }
+        ]
+      },
+      {
+        "name": "getSelectedText",
+        "type": "function",
+        "async": true,
+        "description": "The text selected in the message shown in a window, or an empty string.",
+        "parameters": [
+          {
+            "name": "windowId",
+            "type": "integer"
+          }
+        ]
+      },
+      {
+        "name": "listCalendars",
+        "type": "function",
+        "async": true,
+        "description": "The calendars an event can be saved in: [{id, name}].",
+        "parameters": []
+      },
+      {
+        "name": "openDialog",
+        "type": "function",
+        "async": true,
+        "description": "Opens Betterbird's New Event (or New Task) window for an email, filled in. Resolves to {source: 'found' | 'built-in' | 'none', calendarMissing}.",
+        "parameters": [
+          {
+            "name": "windowId",
+            "type": "integer"
+          },
+          {
+            "name": "details",
+            "type": "object",
+            "properties": {
+              "messageId": {
+                "type": "integer"
+              },
+              "isEvent": {
+                "type": "boolean"
+              },
+              "calendarId": {
+                "type": "string",
+                "optional": true
+              },
+              "description": {
+                "type": "string",
+                "optional": true
+              },
+              "text": {
+                "type": "string",
+                "optional": true
+              },
+              "selection": {
+                "type": "string",
+                "optional": true
+              },
+              "location": {
+                "type": "string",
+                "optional": true,
+                "description": "The event's Location, if any."
+              },
+              "marker": {
+                "type": "string",
+                "optional": true,
+                "description": "Text in the description that identifies the event once saved (the link to the email): a Google calendar gets it saved as plain text."
+              },
+              "guess": {
+                "type": "any",
+                "optional": true
+              }
+            }
+          }
+        ]
+      },
+      {
+        "name": "toast",
+        "type": "function",
+        "async": true,
+        "description": "Shows a short note at the bottom of a window for a few seconds.",
+        "parameters": [
+          {
+            "name": "windowId",
+            "type": "integer"
+          },
+          {
+            "name": "text",
+            "type": "string"
+          }
+        ]
+      }
+    ]
+  }
+]

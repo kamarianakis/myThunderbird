@@ -1,0 +1,34 @@
+{
+  "id": "lightDark",
+  "title": "Light / Dark",
+  "order": 10,
+  "description": "Toolbar button (and Alt+L) flips Thunderbird between light and dark by switching between two theme add-ons, Manos Light and Manos Dark. Change the shortcut under Add-ons Manager > gear > Manage Extension Shortcuts.",
+  "defaults": {
+    "enabled": true,
+    "lightTheme": "manos-light@local",
+    "darkTheme": "manos-dark@local"
+  },
+  "fields": [
+    {
+      "key": "lightTheme",
+      "type": "text",
+      "label": "Light theme ID",
+      "help": "The theme the button switches to when the look is dark.",
+      "check": "addon"
+    },
+    {
+      "key": "darkTheme",
+      "type": "text",
+      "label": "Dark theme ID",
+      "help": "The theme the button switches to when the look is light.",
+      "check": "addon"
+    }
+  ],
+  "actions": [
+    {
+      "name": "installThemes",
+      "label": "Install the Manos Light and Dark themes",
+      "help": "Installs the two themes that come inside Manos. Your current theme stays active; the button swaps between the two."
+    }
+  ]
+}

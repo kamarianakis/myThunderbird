@@ -1,0 +1,10 @@
+{
+  "id": "headerDetails",
+  "title": "Message header",
+  "order": 50,
+  "description": "Adds a small Details link to the message header. The normal short header stays (mail.show_headers = 1); the link switches to all raw headers and back (2).",
+  "defaults": {
+    "enabled": true
+  },
+  "fields": []
+}

@@ -1,0 +1,476 @@
+{
+  "extName": {
+    "message": "Manos Conversation"
+  },
+  "extDescription": {
+    "message": "Shows all messages of a conversation in the message pane: newest pinned on top, older ones below. Derived from NovaBird-Conversation (MIT)."
+  },
+  "messagesCount": {
+    "message": "$N$ messages",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "toNames": {
+    "message": "to $NAMES$",
+    "placeholders": {
+      "names": {
+        "content": "$1"
+      }
+    }
+  },
+  "newBadge": {
+    "message": "new"
+  },
+  "reply": {
+    "message": "Reply"
+  },
+  "replyAll": {
+    "message": "Reply all"
+  },
+  "more": {
+    "message": "More"
+  },
+  "forward": {
+    "message": "Forward"
+  },
+  "forwardAsAttachment": {
+    "message": "Forward as attachment"
+  },
+  "editAsNew": {
+    "message": "Edit as new message"
+  },
+  "expandAll": {
+    "message": "Expand all"
+  },
+  "collapseAll": {
+    "message": "Collapse all"
+  },
+  "showFull": {
+    "message": "Show all"
+  },
+  "showLess": {
+    "message": "Show less"
+  },
+  "quoteToggle": {
+    "message": "Show quoted text"
+  },
+  "remoteBlocked": {
+    "message": "To protect your privacy, remote content in this message has been blocked."
+  },
+  "noText": {
+    "message": "(No text)"
+  },
+  "loading": {
+    "message": "Loading …"
+  },
+  "history": {
+    "message": "Earlier messages"
+  },
+  "optTitle": {
+    "message": "Manos Conversation"
+  },
+  "optOrder": {
+    "message": "Order"
+  },
+  "optOrderNewest": {
+    "message": "Newest first"
+  },
+  "optOrderOldest": {
+    "message": "Oldest first"
+  },
+  "optPin": {
+    "message": "Pin the newest message while scrolling (newest first only)"
+  },
+  "optMaxHeight": {
+    "message": "Maximum height of the pinned message (% of window)"
+  },
+  "optExpand": {
+    "message": "Expand automatically"
+  },
+  "optExpandLatest": {
+    "message": "Newest message and unread ones"
+  },
+  "optExpandLatestPrev": {
+    "message": "Newest, the one before it, and unread ones"
+  },
+  "optExpandAll": {
+    "message": "All messages"
+  },
+  "optAttachments": {
+    "message": "Attachments"
+  },
+  "optAttTop": {
+    "message": "Above the text"
+  },
+  "optAttBottom": {
+    "message": "Below the text"
+  },
+  "optCollapseQuotes": {
+    "message": "Collapse quoted text"
+  },
+  "optAlwaysRender": {
+    "message": "Also show single messages in this view"
+  },
+  "optAlwaysRenderHint": {
+    "message": "Off: messages without replies keep the standard display."
+  },
+  "optKeepJunked": {
+    "message": "Keep a thread's own junked messages in the thread"
+  },
+  "optKeepJunkedHint": {
+    "message": "On: a message in the Junk folder stays in the thread when its reply chain (References) links it to the thread. Messages that only share the subject stay hidden, and the Trash is always hidden. Threads that have such messages are looked up by search instead of the index, which can be a little slower."
+  },
+  "optSaved": {
+    "message": "Saved"
+  },
+  "optHideHeader": {
+    "message": "Hide Thunderbird's standard message header and attachment bar"
+  },
+  "optHideHeaderHint": {
+    "message": "Only while this view is shown. Single messages keep the standard header."
+  },
+  "loadFailed": {
+    "message": "This message could not be loaded."
+  },
+  "notDownloaded": {
+    "message": "Not downloaded yet – loads when opened"
+  },
+  "optFallback": {
+    "message": "When a message has no reply chain"
+  },
+  "optFallbackSubject": {
+    "message": "Group by identical subject (usual)"
+  },
+  "optFallbackSmart": {
+    "message": "Group by subject with extra rules"
+  },
+  "optFallbackOff": {
+    "message": "Do not group (reply chains only)"
+  },
+  "optFallbackHint": {
+    "message": "Reply chains (Message-ID, References, In-Reply-To) are always used first. The fallback applies only to messages without a chain."
+  },
+  "optFallbackDays": {
+    "message": "Extra rules: maximum distance in days"
+  },
+  "optFallbackPeople": {
+    "message": "Extra rules: at least one shared sender or recipient"
+  },
+  "optDebugTiming": {
+    "message": "Write timings to the error console"
+  },
+  "optDebugTimingHint": {
+    "message": "For troubleshooting: shows how long searching, loading and building take (Ctrl+Shift+J)."
+  },
+  "optEngine": {
+    "message": "Source for conversations"
+  },
+  "optEngineAuto": {
+    "message": "Automatic (Gloda, then Thunderbird's search)"
+  },
+  "optEngineQuery": {
+    "message": "Always Thunderbird's search"
+  },
+  "optEngineHint": {
+    "message": "Gloda (Thunderbird's own index) finds conversations quickly. If it does not know the message or does not answer, Thunderbird's search is used. The grouping rules for messages without a reply chain apply to the search; Gloda uses its own."
+  },
+  "optEngineGloda": {
+    "message": "Gloda only (otherwise Thunderbird's search)"
+  },
+  "optTabSettings": {
+    "message": "Settings"
+  },
+  "optTabLook": {
+    "message": "Appearance"
+  },
+  "optStyle": {
+    "message": "Style"
+  },
+  "optStyleSoft": {
+    "message": "Soft"
+  },
+  "optStyleSoftDesc": {
+    "message": "Rounded cards with avatars, lots of air."
+  },
+  "optStyleClear": {
+    "message": "Clear"
+  },
+  "optStyleClearDesc": {
+    "message": "Flat rows with thin lines, more text per screen."
+  },
+  "optStyleThread": {
+    "message": "Thread"
+  },
+  "optStyleThreadDesc": {
+    "message": "Timeline with dots, your own messages tinted."
+  },
+  "delete": {
+    "message": "Delete"
+  },
+  "deleteTip": {
+    "message": "Move this message to the trash"
+  },
+  "optAutoOpen": {
+    "message": "Open the row under the pointer when scrolling"
+  },
+  "optAutoOpenHint": {
+    "message": "A collapsed row opens when the pointer rests on it (depending on the choice only after scrolling, or also without). Nothing opens while you are still scrolling. With IMAP the text is then fetched."
+  },
+  "optAutoOpenTrigger": {
+    "message": "Open on"
+  },
+  "optAutoOpenTrScroll": {
+    "message": "Only after scrolling"
+  },
+  "optAutoOpenTrHover": {
+    "message": "Also when the pointer just rests"
+  },
+  "optAutoOpenDwell": {
+    "message": "Use (experimental, does not work reliably)"
+  },
+  "optAutoOpenDelay": {
+    "message": "Pointer dwell time before opening (ms, 50–200)"
+  },
+  "optOpenMs": {
+    "message": "Duration of the opening animation (ms, 0 = off)"
+  },
+  "optFadeMs": {
+    "message": "Fade-in when a conversation loads (ms, 0 = off)"
+  },
+  "optRowLines": {
+    "message": "Lines of preview text for collapsed messages"
+  },
+  "remoteShow": {
+    "message": "Options"
+  },
+  "remoteThis": {
+    "message": "This message only"
+  },
+  "remoteAll": {
+    "message": "Entire conversation"
+  },
+  "remoteCancel": {
+    "message": "Cancel"
+  },
+  "remoteAsk": {
+    "message": "Load remote content for"
+  },
+  "remoteSender": {
+    "message": "Always from this sender"
+  },
+  "optStickyHeader": {
+    "message": "Keep the header in view while scrolling long messages (Soft and Clear styles)"
+  },
+  "originalBtn": {
+    "message": "Original view"
+  },
+  "originalTip": {
+    "message": "Show Thunderbird’s original view"
+  },
+  "backToConversation": {
+    "message": "Back to conversation view"
+  },
+  "optAutoOriginal": {
+    "message": "Show unreadable single messages in the original view automatically"
+  },
+  "optAutoOriginalHint": {
+    "message": "If the view of a single message shows hardly any text although the message contains a lot, Thunderbird’s original view is shown instead."
+  },
+  "hintOrder": {
+    "message": "Newest first shows the latest reply on top; Oldest first reads like a conversation from top to bottom."
+  },
+  "hintPin": {
+    "message": "The newest message stays on top while you scroll through older ones. If it is taller than the height below, “Show all” opens it fully."
+  },
+  "hintExpand": {
+    "message": "Which messages appear expanded when a conversation opens. Unread and the selected message are always open; all others show a row with a preview."
+  },
+  "hintAttachments": {
+    "message": "Where the attachment chips appear in each message: above the text you see them at once, below the text they do not interrupt reading."
+  },
+  "hintQuotes": {
+    "message": "Quoted replies are hidden behind “…”. A click shows the quoted text."
+  },
+  "hintSticky": {
+    "message": "While reading a long message, sender, date and buttons stay in view at the top until the message ends."
+  },
+  "hintRowLines": {
+    "message": "How many lines of preview text a collapsed message shows (1–6). More lines = more content, fewer messages at once."
+  },
+  "hintOpenMs": {
+    "message": "Duration of the animation when a message opens or closes. 0 turns it off; the system setting “Reduce motion” is respected."
+  },
+  "hintFadeMs": {
+    "message": "How long the conversation fades in while loading. 0 shows it at once; short values avoid flicker."
+  },
+  "capPin": {
+    "message": "Newest pinned"
+  },
+  "capExpand": {
+    "message": "Open: newest, the one before, unread"
+  },
+  "capAttTop": {
+    "message": "Attachments on top"
+  },
+  "capAttBottom": {
+    "message": "Attachments below"
+  },
+  "capQuote": {
+    "message": "Quote behind “…”"
+  },
+  "capAutoOpen": {
+    "message": "Pointer rests → row opens"
+  },
+  "copyAddress": {
+    "message": "Copy email address"
+  },
+  "selfTestTitle": {
+    "message": "Not all features available"
+  },
+  "selfTestText": {
+    "message": "This version does not fully match $APP$. The following is therefore switched off:",
+    "placeholders": {
+      "app": {
+        "content": "$1",
+        "example": "Thunderbird 153.0"
+      }
+    }
+  },
+  "selfTestHint": {
+    "message": "Everything else works normally. A newer version of the add-on usually fixes this."
+  },
+  "selfTest_threadHook": {
+    "message": "Conversation for collapsed threads (Thunderbird’s thread summary is shown instead)"
+  },
+  "selfTest_hideHeader": {
+    "message": "Hiding the standard message header"
+  },
+  "selfTest_displayedMessage": {
+    "message": "Conversation when several messages are selected"
+  },
+  "selfTest_gloda": {
+    "message": "Lookup via the Gloda index"
+  },
+  "otherConvText": {
+    "message": "“Thunderbird Conversations” is also active. Both add-ons hook into the message display and get in each other’s way; it is better to use only one of them."
+  },
+  "otherConvDisable": {
+    "message": "Disable Thunderbird Conversations"
+  },
+  "otherConvLater": {
+    "message": "Later"
+  },
+  "otherConvDone": {
+    "message": "Thunderbird Conversations is disabled (you can enable it again in the add-ons manager at any time). Restarting Thunderbird is recommended."
+  },
+  "selfTest_noFlicker": {
+    "message": "Hiding the reading pane while switching messages (the original may flash briefly)"
+  },
+  "attOpen": {
+    "message": "Open"
+  },
+  "attSave": {
+    "message": "Save as …"
+  },
+  "optTint": {
+    "message": "Card tint (%)"
+  },
+  "hintTint": {
+    "message": "How much of the theme's sidebar colour is mixed into the card background, 0 to 60. 0 gives plain white (or black in dark mode); lower is softer."
+  },
+  "ccNames": {
+    "message": "cc $NAMES$",
+    "placeholders": {
+      "names": {
+        "content": "$1"
+      }
+    }
+  },
+  "details": {
+    "message": "Details"
+  },
+  "hideDetails": {
+    "message": "Hide details"
+  },
+  "detFrom": {
+    "message": "From"
+  },
+  "detTo": {
+    "message": "To"
+  },
+  "detCc": {
+    "message": "Cc"
+  },
+  "detBcc": {
+    "message": "Bcc"
+  },
+  "detDate": {
+    "message": "Date"
+  },
+  "detSubject": {
+    "message": "Subject"
+  },
+  "detFolder": {
+    "message": "Folder"
+  },
+  "allHeaders": {
+    "message": "All headers"
+  },
+  "hideAllHeaders": {
+    "message": "Hide all headers"
+  },
+  "loadingHeaders": {
+    "message": "Loading…"
+  },
+  "noHeaders": {
+    "message": "No headers available."
+  },
+  "optHdrTitle": {
+    "message": "Sender and recipient information"
+  },
+  "optHdrTo": {
+    "message": "Recipient line under the sender"
+  },
+  "optHdrToAlways": {
+    "message": "Always (also on collapsed messages)"
+  },
+  "optHdrToOpen": {
+    "message": "Only on open messages"
+  },
+  "optHdrToOff": {
+    "message": "Never"
+  },
+  "optHdrCc": {
+    "message": "Include Cc in the recipient line"
+  },
+  "optHdrNames": {
+    "message": "Names shown before “+n”"
+  },
+  "optHdrEmail": {
+    "message": "Sender address"
+  },
+  "optHdrEmailHover": {
+    "message": "As a tooltip on the name"
+  },
+  "optHdrEmailAlways": {
+    "message": "Always next to the name"
+  },
+  "optHdrEmailNever": {
+    "message": "Hidden"
+  },
+  "optHdrDetails": {
+    "message": "Show a “Details” link on every message"
+  },
+  "optHdrDetailsHint": {
+    "message": "Details lists From, To, Cc, Bcc, the full date, the subject and the folder. Right-click an address to copy it."
+  },
+  "optHdrDetailsOpen": {
+    "message": "Open the details of the selected message right away"
+  },
+  "optHdrAllHeaders": {
+    "message": "Offer “All headers” inside the details"
+  }
+}

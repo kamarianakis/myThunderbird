@@ -1,0 +1,10 @@
+{
+  "id": "threadFull",
+  "title": "Thread view",
+  "order": 40,
+  "description": "Clicking a thread shows every message as a card, newest first: a header (sender, subject, To, date) and the real message below it (HTML, images, links), in one scrolling column.",
+  "defaults": {
+    "enabled": true
+  },
+  "fields": []
+}

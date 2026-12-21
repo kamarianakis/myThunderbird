@@ -1,0 +1,10 @@
+{
+  "id": "accountInbox",
+  "title": "Accounts",
+  "order": 30,
+  "description": "Clicking an account in the folder pane opens that account's Inbox instead of the empty account page.",
+  "defaults": {
+    "enabled": true
+  },
+  "fields": []
+}

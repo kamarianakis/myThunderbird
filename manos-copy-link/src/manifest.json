@@ -1,0 +1,42 @@
+{
+  "manifest_version": 2,
+  "name": "Manos Copy Link",
+  "version": "1.2.0",
+  "description": "Press L to copy a Markdown link with the subject to the selected email, which opens it in Betterbird from Obsidian, Things or Notes. Shift+L copies just the link.",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "manos-copylink@local",
+      "strict_min_version": "128.0"
+    }
+  },
+  "background": {
+    "scripts": [
+      "link.js",
+      "background.js"
+    ]
+  },
+  "permissions": [
+    "messagesRead",
+    "menus",
+    "storage"
+  ],
+  "options_ui": {
+    "page": "options/options.html"
+  },
+  "experiment_apis": {
+    "copyLink": {
+      "schema": "experiments/copyLink/schema.json",
+      "parent": {
+        "scopes": [
+          "addon_parent"
+        ],
+        "paths": [
+          [
+            "copyLink"
+          ]
+        ],
+        "script": "experiments/copyLink/implementation.js"
+      }
+    }
+  }
+}

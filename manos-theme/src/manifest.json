@@ -1,0 +1,72 @@
+{
+  "manifest_version": 2,
+  "name": "Manos",
+  "version": "1.1",
+  "description": "Manos look: Spark 2 colors (light and dark) plus the custom Thunderbird CSS, in one theme.",
+  "author": "Manos",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "manos-theme@local",
+      "strict_min_version": "128.0"
+    }
+  },
+  "theme": {
+    "colors": {
+      "frame": "#f6f7f9",
+      "frame_inactive": "#f6f7f9",
+      "toolbar": "#f6f7f9",
+      "toolbar_text": "#17181c",
+      "toolbar_field": "#ffffff",
+      "toolbar_field_text": "#17181c",
+      "toolbar_field_border": "#e0e3e8",
+      "toolbar_field_focus": "#ffffff",
+      "toolbar_field_border_focus": "#1f7aff",
+      "tab_background_text": "#6b7080",
+      "tab_selected": "#ffffff",
+      "tab_text": "#17181c",
+      "tab_line": "#1f7aff",
+      "popup": "#ffffff",
+      "popup_text": "#17181c",
+      "popup_border": "#e4e6ea",
+      "popup_highlight": "#1f7aff",
+      "popup_highlight_text": "#ffffff",
+      "button_background_hover": "rgba(0,0,0,0.06)",
+      "button_background_active": "rgba(0,0,0,0.10)"
+    },
+    "properties": {
+      "color_scheme": "light",
+      "content_color_scheme": "light"
+    }
+  },
+  "dark_theme": {
+    "colors": {
+      "frame": "#1e2235",
+      "frame_inactive": "#1e2235",
+      "toolbar": "#1e2235",
+      "toolbar_text": "#e8eaf2",
+      "toolbar_field": "#2a2f4a",
+      "toolbar_field_text": "#e8eaf2",
+      "toolbar_field_border": "#343b5d",
+      "toolbar_field_focus": "#2a2f4a",
+      "toolbar_field_border_focus": "#2b7ff5",
+      "tab_background_text": "#8f95b0",
+      "tab_selected": "#2e3555",
+      "tab_text": "#e8eaf2",
+      "tab_line": "#2b7ff5",
+      "popup": "#262b44",
+      "popup_text": "#e8eaf2",
+      "popup_border": "#343b5d",
+      "popup_highlight": "#2b7ff5",
+      "popup_highlight_text": "#ffffff",
+      "button_background_hover": "rgba(255,255,255,0.08)",
+      "button_background_active": "rgba(255,255,255,0.14)"
+    },
+    "properties": {
+      "color_scheme": "dark",
+      "content_color_scheme": "dark"
+    }
+  },
+  "theme_experiment": {
+    "stylesheet": "theme.css"
+  }
+}

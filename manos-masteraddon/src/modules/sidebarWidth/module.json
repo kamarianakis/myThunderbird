@@ -1,0 +1,20 @@
+{
+  "id": "sidebarWidth",
+  "title": "Layout",
+  "order": 60,
+  "description": "Measures where the message list starts and publishes it as the CSS variable --sp-sidebar-w on the main window, so a theme or stylesheet can line things up with the sidebar. Only needed if your CSS uses that variable.",
+  "defaults": {
+    "enabled": true,
+    "intervalMs": 300
+  },
+  "fields": [
+    {
+      "key": "intervalMs",
+      "type": "int",
+      "label": "Update interval (ms)",
+      "help": "How often the width is re-measured.",
+      "min": 100,
+      "max": 2000
+    }
+  ]
+}

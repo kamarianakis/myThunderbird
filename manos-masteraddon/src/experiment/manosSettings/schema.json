@@ -1,0 +1,25 @@
+[
+  {
+    "namespace": "manosSettings",
+    "description": "Optional: adds a Manos entry to Thunderbird's Settings that shows the add-on's options page.",
+    "functions": [
+      {
+        "name": "install",
+        "type": "function",
+        "async": true,
+        "description": "Add the Manos category to Settings (and to NovaBird's navigation when present). Safe to call again.",
+        "parameters": [
+          { "name": "pageUrl", "type": "string", "description": "moz-extension URL of the options page." },
+          { "name": "forceLight", "type": "boolean", "description": "Keep Settings in the light look whatever the theme is." }
+        ]
+      },
+      {
+        "name": "uninstall",
+        "type": "function",
+        "async": true,
+        "description": "Remove the Manos entry from every open Settings tab.",
+        "parameters": []
+      }
+    ]
+  }
+]

@@ -1,0 +1,44 @@
+{
+  "manifest_version": 2,
+  "name": "Manos Event",
+  "version": "1.7.0",
+  "description": "Press E on an email to open a new calendar event filled in from it, with Greek and European dates recognized; Shift+E makes a task. Uses Betterbird's own event window and calendars.",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "manos-event@local",
+      "strict_min_version": "128.0"
+    }
+  },
+  "background": {
+    "scripts": [
+      "link.js",
+      "dates.js",
+      "text.js",
+      "background.js"
+    ]
+  },
+  "permissions": [
+    "messagesRead",
+    "menus",
+    "storage"
+  ],
+  "options_ui": {
+    "page": "options/options.html"
+  },
+  "experiment_apis": {
+    "manosEvent": {
+      "schema": "experiments/manosEvent/schema.json",
+      "parent": {
+        "scopes": [
+          "addon_parent"
+        ],
+        "paths": [
+          [
+            "manosEvent"
+          ]
+        ],
+        "script": "experiments/manosEvent/implementation.js"
+      }
+    }
+  }
+}

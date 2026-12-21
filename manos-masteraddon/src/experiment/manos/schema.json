@@ -1,0 +1,36 @@
+[
+  {
+    "namespace": "manos",
+    "description": "Module host: starts, stops and calls Manos modules (modules/<id>/parent.js) in the parent process.",
+    "functions": [
+      {
+        "name": "start",
+        "type": "function",
+        "async": true,
+        "description": "Load modules/<id>/parent.js (once) and call its start() with the module's settings.",
+        "parameters": [
+          { "name": "moduleId", "type": "string" },
+          { "name": "optionsJson", "type": "string", "description": "The module's resolved settings as JSON." }
+        ]
+      },
+      {
+        "name": "stop",
+        "type": "function",
+        "async": true,
+        "description": "Run the cleanup the module registered with context.callOnClose(). No-op if it is not running.",
+        "parameters": [{ "name": "moduleId", "type": "string" }]
+      },
+      {
+        "name": "action",
+        "type": "function",
+        "async": true,
+        "description": "Call modules/<id>/parent.js actions.<name>() and return its result.",
+        "parameters": [
+          { "name": "moduleId", "type": "string" },
+          { "name": "name", "type": "string" },
+          { "name": "optionsJson", "type": "string" }
+        ]
+      }
+    ]
+  }
+]

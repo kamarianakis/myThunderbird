@@ -1,0 +1,68 @@
+{
+  "id": "quickMove",
+  "title": "Quick Move",
+  "order": 25,
+  "description": "Press M on a message, type part of a folder name from any account, press Enter: the whole thread moves there. C copies, G goes to a folder, Z undoes (also moves between accounts), Shift+M / Shift+C act on the selected messages only. Alt+M is a fallback shortcut for M.",
+  "parent": false,
+  "minVersion": 140,
+  "defaults": {
+    "enabled": true
+  },
+  "fields": [],
+  "panel": "modules/quickMove/panel/panel.html",
+  "backgroundScripts": [
+    "modules/quickMove/picker/folders.js",
+    "modules/quickMove/background.js"
+  ],
+  "manifest": {
+    "permissions": [
+      "accountsRead",
+      "messagesRead",
+      "messagesMove",
+      "messagesImport",
+      "messagesDelete",
+      "messagesUpdate",
+      "storage",
+      "notifications",
+      "accountsFolders"
+    ],
+    "commands": {
+      "quick-copy": {
+        "description": "Open the Quick Move picker in copy mode"
+      },
+      "quick-goto": {
+        "description": "Open the Quick Move picker to go to a folder"
+      },
+      "quick-move": {
+        "suggested_key": {
+          "default": "Alt+M"
+        },
+        "description": "Open the Quick Move folder picker (fallback for the bare M key)"
+      },
+      "quick-undo": {
+        "description": "Undo the last Quick Move or Quick Copy"
+      }
+    },
+    "experiment_apis": {
+      "quickMove": {
+        "schema": "modules/quickMove/experiment/schema.json",
+        "parent": {
+          "scopes": [
+            "addon_parent"
+          ],
+          "paths": [
+            [
+              "quickMove"
+            ]
+          ],
+          "script": "modules/quickMove/experiment/implementation.js"
+        }
+      }
+    },
+    "message_display_action": {
+      "default_title": "Quick Move history",
+      "default_icon": "modules/quickMove/images/icon.svg",
+      "default_popup": "modules/quickMove/history/history.html"
+    }
+  }
+}

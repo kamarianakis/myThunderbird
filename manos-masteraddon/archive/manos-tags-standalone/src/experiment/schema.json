@@ -1,0 +1,14 @@
+[
+  {
+    "namespace": "manosTags",
+    "functions": [
+      {
+        "name": "tagPopup",
+        "type": "function",
+        "async": true,
+        "parameters": [],
+        "description": "Hook the T key (message list, message and thread views) to open the tag popup."
+      }
+    ]
+  }
+]

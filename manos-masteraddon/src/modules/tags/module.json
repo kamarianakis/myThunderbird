@@ -1,0 +1,35 @@
+{
+  "id": "tags",
+  "title": "Tags",
+  "order": 20,
+  "description": "Press T on a selected message (or thread) to open a small tag box. Type a tag, pick or create one (Parent/Child for nested tags) and press Enter. Tags on the selection show as chips with an X. Tags are stored as IMAP keywords, so they are shared with every other mail client on the same account.",
+  "defaults": {
+    "enabled": true,
+    "key": "t",
+    "maxSuggestions": 8,
+    "allowCreate": true
+  },
+  "fields": [
+    {
+      "key": "key",
+      "type": "text",
+      "label": "Trigger key",
+      "help": "One letter. Pressed on its own (no Ctrl/Cmd/Alt) while a message or thread is selected.",
+      "maxlength": 1
+    },
+    {
+      "key": "maxSuggestions",
+      "type": "int",
+      "label": "Suggestions shown",
+      "help": "How many matching tags the box lists.",
+      "min": 1,
+      "max": 20
+    },
+    {
+      "key": "allowCreate",
+      "type": "bool",
+      "label": "Allow creating new tags",
+      "help": "Off: the box only applies tags that already exist."
+    }
+  ]
+}

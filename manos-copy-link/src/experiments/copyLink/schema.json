@@ -1,0 +1,64 @@
+[
+  {
+    "namespace": "copyLink",
+    "events": [
+      {
+        "name": "onKey",
+        "type": "function",
+        "description": "The trigger letter was pressed on its own (or with Shift) in a mail window or message window, not while typing in a text field. shift is true when Shift was held.",
+        "parameters": [
+          {
+            "name": "windowId",
+            "type": "integer"
+          },
+          {
+            "name": "shift",
+            "type": "boolean"
+          }
+        ]
+      }
+    ],
+    "functions": [
+      {
+        "name": "setKey",
+        "type": "function",
+        "async": true,
+        "description": "Sets the trigger letter (a to z).",
+        "parameters": [
+          {
+            "name": "key",
+            "type": "string"
+          }
+        ]
+      },
+      {
+        "name": "copyText",
+        "type": "function",
+        "async": true,
+        "description": "Puts plain text on the clipboard.",
+        "parameters": [
+          {
+            "name": "text",
+            "type": "string"
+          }
+        ]
+      },
+      {
+        "name": "toast",
+        "type": "function",
+        "async": true,
+        "description": "Shows a short note at the bottom of a window for about two seconds.",
+        "parameters": [
+          {
+            "name": "windowId",
+            "type": "integer"
+          },
+          {
+            "name": "text",
+            "type": "string"
+          }
+        ]
+      }
+    ]
+  }
+]
