@@ -1,0 +1,67 @@
+[
+  {
+    "namespace": "manosThings",
+    "events": [
+      {
+        "name": "onKey",
+        "type": "function",
+        "description": "The shortcut was pressed in a mail window or message window, not while typing in a text field.",
+        "parameters": [
+          {
+            "name": "windowId",
+            "type": "integer"
+          }
+        ]
+      }
+    ],
+    "functions": [
+      {
+        "name": "setShortcut",
+        "type": "function",
+        "async": true,
+        "description": "Sets the shortcut: a letter a to z with any of Control, Option, Shift and Command.",
+        "parameters": [
+          {
+            "name": "shortcut",
+            "type": "object",
+            "properties": {
+              "key": { "type": "string" },
+              "ctrl": { "type": "boolean", "optional": true },
+              "alt": { "type": "boolean", "optional": true },
+              "shift": { "type": "boolean", "optional": true },
+              "meta": { "type": "boolean", "optional": true }
+            }
+          }
+        ]
+      },
+      {
+        "name": "openThings",
+        "type": "function",
+        "async": true,
+        "description": "Hands a things: link to macOS, which gives it to Things. Only things: links are accepted.",
+        "parameters": [
+          {
+            "name": "url",
+            "type": "string"
+          }
+        ]
+      },
+      {
+        "name": "toast",
+        "type": "function",
+        "async": true,
+        "description": "Shows a short note at the bottom of a window for about two seconds.",
+        "parameters": [
+          {
+            "name": "windowId",
+            "type": "integer"
+          },
+          {
+            "name": "text",
+            "type": "string"
+          }
+        ]
+      }
+    ]
+  }
+]

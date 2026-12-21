@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Manos Things</title>
+  <style>
+    body { font: 14px/1.5 system-ui, -apple-system, sans-serif; margin: 16px 20px; max-inline-size: 580px; }
+    .row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    label { font-weight: 600; }
+    #shortcut { inline-size: 14em; text-align: center; font: inherit; cursor: pointer; }
+    #shortcut:focus { outline: 2px solid #3478f6; outline-offset: 1px; }
+    button { font: inherit; }
+    p { color: #555; margin-block: 8px; }
+    #status { min-block-size: 1.5em; color: #2a7a2a; }
+    #status.bad { color: #b00020; }
+    #status.warn { color: #9a5b00; }
+    code { font-size: 12px; }
+  </style>
+</head>
+<body>
+  <div class="row">
+    <label for="shortcut">Shortcut</label>
+    <input id="shortcut" readonly autocomplete="off" spellcheck="false" title="Click, then press the shortcut">
+    <button id="reset" type="button">Use Shift+T</button>
+  </div>
+  <p>Click the box and press the shortcut: a letter on its own or with any of Control, Option, Shift and Command.</p>
+  <div id="status" role="status"></div>
+  <p>Press it with an email selected or open: Things' Quick Entry opens with the subject as the title (without
+    <code>Re:</code> or <code>Fwd:</code>) and <code>[Subject](mid://…)</code> in the notes, the same link
+    <kbd>L</kbd> copies. Nothing is saved until you press Save in Quick Entry, so you can add a deadline, a date,
+    tags or a list first. With several emails selected, all their links go into one to-do.</p>
+  <p>Clicking the link in Things opens the email in Betterbird once the Betterbird Link Helper is installed
+    (<code>mid-link-helper</code> in the same repository).</p>
+  <script src="../shortcut.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>

@@ -1,0 +1,44 @@
+{
+  "manifest_version": 2,
+  "name": "Manos Things",
+  "version": "1.0.1",
+  "description": "Press Shift+T on an email to open Things' Quick Entry with the subject as the title and a link back to the email in the notes, ready for a deadline before you save.",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "manos-things@local",
+      "strict_min_version": "128.0"
+    }
+  },
+  "background": {
+    "scripts": [
+      "link.js",
+      "shortcut.js",
+      "things.js",
+      "background.js"
+    ]
+  },
+  "permissions": [
+    "messagesRead",
+    "menus",
+    "storage"
+  ],
+  "options_ui": {
+    "page": "options/options.html"
+  },
+  "experiment_apis": {
+    "manosThings": {
+      "schema": "experiments/manosThings/schema.json",
+      "parent": {
+        "scopes": [
+          "addon_parent"
+        ],
+        "paths": [
+          [
+            "manosThings"
+          ]
+        ],
+        "script": "experiments/manosThings/implementation.js"
+      }
+    }
+  }
+}
