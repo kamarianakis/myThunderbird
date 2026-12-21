@@ -42,6 +42,24 @@ Makes Thunderbird 160 (macOS) look and behave like Spark Classic / Mac Mail, wit
 | `extensions/unread-only/` | The Unread Only button. |
 | `build.sh` | Builds each extension into `dist/<id>.xpi`. |
 | `install.sh` | Builds, then copies everything into a profile. |
+| `build-betterbird.py` | Builds the Betterbird edition of Spark 2 Extras (no light/dark button; <kbd>Alt</kbd>+<kbd>L</kbd> still switches) into `dist/betterbird/`. |
+| `addons/` | Spark 2 Extras split into five independent add-ons, each with its own preferences page (see below). `python3 addons/build.py` builds them into `dist/addons/`. |
+
+## Separate add-ons with preferences (`addons/`)
+
+`spark2-extras` is one add-on that does everything. `addons/` has the same features as five add-ons you can install, turn off or remove one by one. Each has a preferences page (Add-ons and Themes, the add-on, *Preferences*) that saves every change at once and applies it without restarting; *Reset to defaults* is at the bottom.
+
+| Add-on | What it does | Preferences |
+|--------|--------------|-------------|
+| `spark-light-dark` | <kbd>Alt</kbd>+<kbd>L</kbd> switches between the two Spark 2 themes (no toolbar button). | on/off, the shortcut, the two theme IDs (shows whether each is installed) |
+| `spark-tags` | <kbd>T</kbd> tag popup with autocomplete, nested tags and ✕ chips. | on/off, the key, how many suggestions, allow creating tags |
+| `spark-account-inbox` | Clicking an account opens its Inbox. | on/off, which accounts it applies to |
+| `spark-thread-messages` | Clicking a thread shows every message as a card. | on/off, most messages shown, messages loaded at once, fold quoted text |
+| `spark-sidebar-width` | Publishes `--sp-sidebar-w`, which `spark2.css` uses to line up the navy bar and the tabs. Keep it with the stylesheet. | on/off, check interval |
+
+New features go in a new folder in `addons/` (copy a small one such as `spark-account-inbox`). `addons/shared/` (preferences store, background helper, options page) is copied into every package by `build.py`, so the add-ons do not depend on each other.
+
+Install by hand: Add-ons and Themes, gear, *Install Add-on From File*, one `.xpi` from `dist/addons/` at a time. **Remove `Spark 2 Extras` first** (or disable it): it contains the same features, so everything would run twice. The two theme add-ons (`spark2-light`, `spark2-dark`) stay.
 
 ## Install
 

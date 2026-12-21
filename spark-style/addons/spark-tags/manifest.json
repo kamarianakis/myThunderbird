@@ -1,0 +1,43 @@
+{
+  "manifest_version": 2,
+  "name": "Spark Tags",
+  "version": "1.0.1",
+  "description": "Press T on a message or thread: a small box where you type a tag, pick from the existing ones or create a new one (Parent/Child makes a nested tag), and press Enter. Tags already on the selection show as chips with an X.",
+  "author": "Local",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "spark-tags@local",
+      "strict_min_version": "128.0"
+    }
+  },
+  "permissions": [
+    "storage"
+  ],
+  "background": {
+    "scripts": [
+      "config.js",
+      "prefs.js",
+      "run.js",
+      "background.js"
+    ]
+  },
+  "options_ui": {
+    "page": "options.html"
+  },
+  "experiment_apis": {
+    "sparkTags": {
+      "schema": "experiment/schema.json",
+      "parent": {
+        "scopes": [
+          "addon_parent"
+        ],
+        "paths": [
+          [
+            "sparkTags"
+          ]
+        ],
+        "script": "experiment/implementation.js"
+      }
+    }
+  }
+}

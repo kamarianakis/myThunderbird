@@ -1,0 +1,44 @@
+{
+  "manifest_version": 2,
+  "name": "Spark Account Inbox",
+  "version": "1.0.0",
+  "description": "Clicking an account in the folder pane opens its Inbox instead of the Account Central page.",
+  "author": "Local",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "spark-account-inbox@local",
+      "strict_min_version": "128.0"
+    }
+  },
+  "permissions": [
+    "storage",
+    "accountsRead"
+  ],
+  "background": {
+    "scripts": [
+      "config.js",
+      "prefs.js",
+      "run.js",
+      "background.js"
+    ]
+  },
+  "options_ui": {
+    "page": "options.html"
+  },
+  "experiment_apis": {
+    "sparkAccountInbox": {
+      "schema": "experiment/schema.json",
+      "parent": {
+        "scopes": [
+          "addon_parent"
+        ],
+        "paths": [
+          [
+            "sparkAccountInbox"
+          ]
+        ],
+        "script": "experiment/implementation.js"
+      }
+    }
+  }
+}

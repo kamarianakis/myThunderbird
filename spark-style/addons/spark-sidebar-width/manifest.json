@@ -1,0 +1,43 @@
+{
+  "manifest_version": 2,
+  "name": "Spark Sidebar Width",
+  "version": "1.0.0",
+  "description": "Publishes the real width of the left column (icon rail + folder pane) as the CSS variable --sp-sidebar-w, so the Spark stylesheet can line up the navy bar and the tabs with it. Needed by spark2.css; useless without it.",
+  "author": "Local",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "spark-sidebar-width@local",
+      "strict_min_version": "128.0"
+    }
+  },
+  "permissions": [
+    "storage"
+  ],
+  "background": {
+    "scripts": [
+      "config.js",
+      "prefs.js",
+      "run.js",
+      "background.js"
+    ]
+  },
+  "options_ui": {
+    "page": "options.html"
+  },
+  "experiment_apis": {
+    "sparkSidebarWidth": {
+      "schema": "experiment/schema.json",
+      "parent": {
+        "scopes": [
+          "addon_parent"
+        ],
+        "paths": [
+          [
+            "sparkSidebarWidth"
+          ]
+        ],
+        "script": "experiment/implementation.js"
+      }
+    }
+  }
+}

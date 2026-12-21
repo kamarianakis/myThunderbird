@@ -1,0 +1,52 @@
+{
+  "manifest_version": 2,
+  "name": "Spark Light / Dark",
+  "version": "1.0.0",
+  "description": "Switch Thunderbird between light and dark with a keyboard shortcut (Alt+L), by enabling the other of two theme add-ons. The macOS appearance is not touched.",
+  "author": "Local",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "spark-light-dark@local",
+      "strict_min_version": "128.0"
+    }
+  },
+  "permissions": [
+    "storage",
+    "management"
+  ],
+  "background": {
+    "scripts": [
+      "config.js",
+      "prefs.js",
+      "run.js",
+      "background.js"
+    ]
+  },
+  "options_ui": {
+    "page": "options.html"
+  },
+  "experiment_apis": {
+    "sparkLightDark": {
+      "schema": "experiment/schema.json",
+      "parent": {
+        "scopes": [
+          "addon_parent"
+        ],
+        "paths": [
+          [
+            "sparkLightDark"
+          ]
+        ],
+        "script": "experiment/implementation.js"
+      }
+    }
+  },
+  "commands": {
+    "toggle-light-dark": {
+      "suggested_key": {
+        "default": "Alt+L"
+      },
+      "description": "Switch Thunderbird between light and dark"
+    }
+  }
+}

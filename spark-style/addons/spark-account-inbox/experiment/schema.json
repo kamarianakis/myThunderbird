@@ -1,0 +1,29 @@
+[
+  {
+    "namespace": "sparkAccountInbox",
+    "functions": [
+      {
+        "name": "start",
+        "type": "function",
+        "async": true,
+        "description": "Hooks the feature with the given preferences (restarts it if already running).",
+        "parameters": [
+          {
+            "name": "opts",
+            "type": "object",
+            "additionalProperties": {
+              "type": "any"
+            }
+          }
+        ]
+      },
+      {
+        "name": "stop",
+        "type": "function",
+        "async": true,
+        "description": "Removes everything the feature added.",
+        "parameters": []
+      }
+    ]
+  }
+]

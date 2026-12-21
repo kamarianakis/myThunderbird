@@ -1,0 +1,43 @@
+{
+  "manifest_version": 2,
+  "name": "Spark Thread Messages",
+  "version": "1.0.0",
+  "description": "Clicking a thread shows every message as a card (newest first): a header with sender, subject, recipients and date, and the real message below it (HTML, images, links) in one scrolling column.",
+  "author": "Local",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "spark-thread-messages@local",
+      "strict_min_version": "128.0"
+    }
+  },
+  "permissions": [
+    "storage"
+  ],
+  "background": {
+    "scripts": [
+      "config.js",
+      "prefs.js",
+      "run.js",
+      "background.js"
+    ]
+  },
+  "options_ui": {
+    "page": "options.html"
+  },
+  "experiment_apis": {
+    "sparkThreadMessages": {
+      "schema": "experiment/schema.json",
+      "parent": {
+        "scopes": [
+          "addon_parent"
+        ],
+        "paths": [
+          [
+            "sparkThreadMessages"
+          ]
+        ],
+        "script": "experiment/implementation.js"
+      }
+    }
+  }
+}

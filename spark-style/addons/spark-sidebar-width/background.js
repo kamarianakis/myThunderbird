@@ -1,0 +1,1 @@
+SparkRun(browser.sparkSidebarWidth);

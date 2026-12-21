@@ -1,0 +1,17 @@
+:root { color-scheme: light dark; }
+body { font: message-box; margin: 0; padding: 18px 22px; max-width: 640px; }
+h1 { font-size: 1.4em; font-weight: 600; margin: 0 0 4px; }
+.desc { margin: 0 0 18px; color: color-mix(in srgb, currentColor 72%, transparent); line-height: 1.4; }
+.field { margin: 0 0 16px; }
+.field > label.row { display: flex; align-items: center; gap: 8px; font-weight: 600; }
+.field > label.top { display: block; font-weight: 600; margin-bottom: 4px; }
+.field .help { margin: 3px 0 0; color: color-mix(in srgb, currentColor 68%, transparent); font-size: .92em; line-height: 1.35; }
+input[type=number] { width: 7em; }
+input[type=text] { width: 22em; max-width: 100%; }
+input:invalid { outline: 2px solid #d33; }
+.acct { display: flex; align-items: center; gap: 8px; margin: 3px 0; font-weight: normal; }
+.state { margin-inline-start: 8px; font-size: .92em; }
+.state.ok { color: #2a9d57; }
+.state.bad { color: #d33; }
+.bar { display: flex; align-items: center; gap: 14px; margin-top: 22px; }
+#status { color: color-mix(in srgb, currentColor 72%, transparent); }

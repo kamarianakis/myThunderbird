@@ -1,0 +1,23 @@
+[
+  {
+    "namespace": "sparkLightDark",
+    "functions": [
+      {
+        "name": "toggle",
+        "type": "function",
+        "async": true,
+        "description": "Enables the other of the two theme add-ons and returns \"light\" or \"dark\".",
+        "parameters": [
+          {
+            "name": "lightId",
+            "type": "string"
+          },
+          {
+            "name": "darkId",
+            "type": "string"
+          }
+        ]
+      }
+    ]
+  }
+]

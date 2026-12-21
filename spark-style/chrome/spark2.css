@@ -469,8 +469,6 @@ search-bar {
   --tree-card-border-focus: transparent;
   --tree-card-border-selected: transparent;
   --tree-card-border-selected-unfocused: transparent;
-  --read-status-fill: var(--sp-accent);
-  --read-status-stroke: var(--sp-accent);
 }
 #threadTree[rows="thread-card"] .card-container {
   border-radius: 0 !important;
@@ -527,8 +525,9 @@ search-bar {
   font-weight: 400 !important;
 }
 
-/* Unread dot in the blue accent */
-#threadTree[rows="thread-card"] .read-status {
+/* Unread dot in the blue accent. Only on unread cards: read ones keep the app's
+   transparent dot (Betterbird 153 has no rule that hides it, Thunderbird 162 does). */
+#threadTree[rows="thread-card"] .card-layout[data-properties~="unread"] .read-status {
   fill: var(--sp-accent) !important;
   stroke: var(--sp-accent) !important;
 }
